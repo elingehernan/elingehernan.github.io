@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cosecha de cacao</title>
+<meta name="description" content="Cosecha solo el cacao maduro. Un juego hecho con IA por El Inge Hernán.">
+<meta property="og:title" content="Cosecha de cacao: ¿cuántos puntos haces?">
+<meta property="og:description" content="Cosecha solo el cacao maduro. Un juego hecho con IA por El Inge Hernán.">
+<style>
+  :root {
+    color-scheme: light;
+    --verde: #245936;
+    --verde-oscuro: #173e28;
+    --crema: #fff9e9;
+    --amarillo: #f9c94e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 20px 14px 30px;
+    display: grid;
+    place-items: center;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--verde-oscuro);
+    background: radial-gradient(ellipse at top, #e4f8c1, #9bd9a4 72%, #6db68d);
+  }
+  .juego { width: min(100%, 1000px); }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  h1 { font-size: clamp(1.55rem, 5vw, 2.6rem); margin: 0; letter-spacing: -.04em; }
+  .marcador { display: flex; gap: 9px; }
+  .dato {
+    min-width: 108px;
+    padding: 9px 14px;
+    text-align: center;
+    background: var(--crema);
+    border: 2px solid #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 0 #477b5033;
+  }
+  .dato span { display: block; font-size: .76rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .dato strong { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+  .nivel-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin: 0 0 12px;
+    padding: 9px 14px;
+    border-radius: 12px;
+    background: #ffffff8c;
+    font-size: .93rem;
+  }
+  .leyenda { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+  .referencia { display: inline-flex; align-items: center; gap: 5px; }
+  .referencia::before {
+    content: "";
+    width: 13px;
+    height: 18px;
+    border-radius: 65% 65% 60% 60%;
+    border: 1px solid #483b2855;
+    background: var(--color);
+  }
+  .referencia.amarilla { --color: #f9c94e; }
+  .referencia.verde { --color: #7abc44; }
+  .referencia.naranja { --color: #ff9d28; }
+  .referencia.roja { --color: #c93b43; }
+  .escena {
+    position: relative;
+    border: 5px solid #fff8dc;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 7px 0 #41835f, 0 13px 40px #23583b35;
+  }
+  canvas { display: block; width: 100%; height: auto; background: #9ce0c5; }
+  /* El deslizamiento sobre el juego mueve la canasta, no la página. */
+  .escena:not(.con-pantalla) canvas {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+  }
+  .escena:not(.con-pantalla) canvas:active { cursor: grabbing; }
+  .pantalla {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: #153d2955;
+    padding: 10px;
+  }
+  .pantalla[hidden] { display: none; }
+  .aviso {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: calc(100% - 20px);
+    width: max-content;
+    text-align: center;
+    padding: 9px 16px;
+    border-radius: 12px;
+    font-size: clamp(.78rem, 2.3vw, 1.05rem);
+    font-weight: 800;
+    box-shadow: 0 3px 12px #173e2840;
+    border: 2px solid white;
+    pointer-events: none;
+  }
+  .aviso.acierto { background: #fff2a1; color: #365920; }
+  .aviso.error { background: #fff0e4; color: #a63a26; }
+  .aviso[hidden] { display: none; }
+  #vidas { color: #b83a45; }
+  #mejorPuntaje { color: #8e6216; }
+  .dato-record { background: #fff2c9; }
+  .tarjeta {
+    width: min(100%, 525px);
+    text-align: center;
+    background: #fffbeb;
+    padding: clamp(16px, 4vw, 34px);
+    border-radius: 22px;
+    box-shadow: 0 10px 42px #183c3450;
+    border: 3px solid #fff;
+  }
+  .tarjeta h2 { margin: 0 0 8px; font-size: clamp(1.2rem, 4vw, 2rem); color: var(--verde); line-height: 1.2; }
+  .tarjeta p { line-height: 1.5; margin: 8px 0 18px; font-size: clamp(.85rem, 2vw, 1rem); }
+  .tarjeta .dato-cacao {
+    background: #eef2d8;
+    border: 1px solid #c6d7a1;
+    border-radius: 12px;
+    padding: 13px 15px;
+    font-weight: 650;
+    color: #315834;
+    margin: 12px 0;
+  }
+  .dato-cacao[hidden] { display: none; }
+  button {
+    border: 0;
+    background: var(--amarillo);
+    color: #49350f;
+    border-radius: 12px;
+    font: inherit;
+    font-weight: 800;
+    font-size: 1.05rem;
+    padding: 13px 25px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #d19728;
+  }
+  button:hover { background: #ffd975; }
+  button:active { transform: translateY(3px); box-shadow: 0 2px 0 #d19728; }
+  button:focus-visible { outline: 3px solid #245936; outline-offset: 4px; }
+  .instrucciones {
+    margin: 18px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    font-weight: 600;
+    text-align: center;
+  }
+  kbd {
+    background: #fff9e9;
+    border: 1px solid #b4c6a9;
+    border-radius: 7px;
+    padding: 3px 9px;
+    box-shadow: 0 2px 0 #719b76;
+    font-size: 1rem;
+  }
+  @media (max-width: 480px) {
+    body { padding: 13px 8px 24px; }
+    header { justify-content: center; }
+    .marcador { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; gap: 5px; }
+    .dato { min-width: 0; padding: 5px 3px; border-radius: 11px; }
+    .dato span { font-size: .67rem; }
+    .dato strong { font-size: 1.35rem; }
+    .aviso { top: 5px; padding: 6px 8px; }
+    .pantalla { overflow: auto; align-items: safe center; }
+    .escena { border-width: 3px; border-radius: 15px; }
+    .tarjeta { padding: 10px; border-radius: 13px; }
+    .tarjeta p { margin: 4px 0 8px; line-height: 1.3; }
+    .tarjeta button { padding: 8px 18px; }
+    .nivel-info { padding: 7px 10px; font-size: .8rem; gap: 6px; }
+    .leyenda { gap: 5px 9px; }
+    .escena.con-pantalla { min-height: 270px; background: #9ce0c5; }
+    .tarjeta .dato-cacao { padding: 8px; margin: 7px 0; }
+  }
+  /* En un celular vertical, el juego aprovecha la altura visible real.
+     El escenario crece entre el marcador y la ayuda, sin estirarse. */
+  @media (max-width: 767px) and (orientation: portrait) {
+    body {
+      display: block;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: max(7px, env(safe-area-inset-top))
+               max(7px, env(safe-area-inset-right))
+               max(9px, env(safe-area-inset-bottom))
+               max(7px, env(safe-area-inset-left));
+    }
+    .juego {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    header { flex: 0 0 auto; justify-content: center; gap: 5px; margin-bottom: 6px; }
+    h1 { font-size: clamp(1.22rem, 5.8vw, 1.8rem); line-height: 1.13; }
+    .marcador {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      width: 100%;
+      gap: 5px;
+    }
+    .dato { min-width: 0; padding: 4px 3px; border-radius: 10px; }
+    .dato span { font-size: .66rem; }
+    .dato strong { font-size: clamp(1.1rem, 5vw, 1.45rem); line-height: 1.15; }
+    .nivel-info {
+      flex: 0 0 auto;
+      margin-bottom: 7px;
+      padding: 5px 9px;
+      gap: 3px 10px;
+      font-size: .8rem;
+    }
+    .leyenda { gap: 4px 9px; }
+    .referencia::before { width: 11px; height: 15px; }
+    .escena, .escena.con-pantalla {
+      flex: 1 1 0;
+      min-height: 260px;
+      width: 100%;
+      border-width: 3px;
+      border-radius: 15px;
+    }
+    .escena canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .pantalla { overflow-y: auto; align-items: safe center; }
+    .tarjeta { padding: clamp(12px, 4vw, 24px); }
+    .instrucciones {
+      flex: 0 0 auto;
+      margin: 8px 0 0;
+      gap: 4px;
+      font-size: .78rem;
+      line-height: 1.25;
+    }
+    .instrucciones kbd { font-size: .8rem; padding: 2px 6px; }
+  }
+  .tarjeta .creditos { margin-top: 14px; }
+  .tarjeta .creditos p { margin: 0 0 8px; font-size: .95rem; }
+  .creditos a { display: inline-block; padding: 10px 18px; border-radius: 999px; background: var(--verde); color: #fff; font-weight: 700; text-decoration: none; }
+  .creditos a:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; }
+  .creditos[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main class="juego">
+  <header>
+    <h1>🌿 Cosecha de cacao</h1>
+    <div class="marcador">
+      <div class="dato"><span>Puntaje</span><strong id="puntaje">0</strong></div>
+      <div class="dato"><span>Tiempo</span><strong id="tiempo">30 s</strong></div>
+      <div class="dato"><span>Vidas</span><strong id="vidas">♥ 3</strong></div>
+      <div class="dato dato-record" aria-label="Mejor puntaje" title="Mejor puntaje guardado en este navegador"><span>Récord</span><strong id="mejorPuntaje">0</strong></div>
+    </div>
+  </header>
+
+  <div class="nivel-info">
+    <strong id="nombreNivel">Nivel 1 de 2</strong>
+    <div class="leyenda" aria-label="Colores de madurez">
+      <span id="leyendaMadura" class="referencia amarilla">Amarillas: maduras</span>
+      <span id="leyendaInmadura" class="referencia verde">Verdes: inmaduras</span>
+    </div>
+  </div>
+
+  <div class="escena con-pantalla" id="escena">
+    <canvas id="lienzo" width="960" height="540" aria-label="Escenario del juego Cosecha de cacao: arrastra el dedo o usa las flechas para mover la canasta"></canvas>
+    <div id="aviso" class="aviso" role="status" aria-live="polite" hidden></div>
+    <div class="pantalla" id="pantalla">
+      <section class="tarjeta">
+        <h2 id="tituloPantalla">¡Vamos a cosechar!</h2>
+        <p id="datoCacao" class="dato-cacao" hidden>La evidencia más antigua del uso del cacao, de hace unos 5.300 años, se encontró en Palanda, Ecuador</p>
+        <p id="mensaje">Atrapa las mazorcas amarillas maduras para ganar 10 puntos y evita las verdes, que todavía no están maduras y te quitan una de tus 3 vidas.</p>
+        <button id="empezar" type="button">Empezar</button>
+        <div id="creditos" class="creditos" hidden>
+          <p>Hecho con IA por <strong>@elingehernan</strong></p>
+          <a href="https://youtube.com/shorts/szBHHYhmHfs" target="_blank" rel="noopener">▶ Mira cómo lo hice</a>
+        </div>
+      </section>
+    </div>
+  </div>
+  <p class="instrucciones"><kbd>←</kbd><kbd>→</kbd> Usa las flechas o arrastra el dedo sobre el juego para mover la canasta.</p>
+</main>
+
+<script>
+"use strict";
+
+// Elementos de la página y constantes del videojuego.
+const canvas = document.getElementById("lienzo");
+const ctx = canvas.getContext("2d");
+const ANCHO_BASE = 960, ALTO_BASE = 540;
+const ANCHO_VERTICAL = 420;
+const Y_CANASTA_BASE = 457;
+let W = ANCHO_BASE, H = ALTO_BASE;
+let formatoVertical = false;
+const DURACION = 30;
+const VIDAS_INICIALES = 3;
+const CLAVE_RECORD = "cosecha_de_cacao_mejor_puntaje";
+const MENSAJE_MADURA = "¡Madura! +10";
+const MENSAJE_VERDE = "¡Le falta tiempo! Espera el amarillo";
+const MENSAJE_ROJA = "¡Le falta tiempo! Espera el naranja";
+
+// Los dos niveles mantienen las mismas reglas; cambia el color de madurez.
+const NIVELES = [
+  { nombre: "Nivel 1 de 2", madura: "amarilla", inmadura: "verde",
+    leyendaMadura: "Amarillas: maduras", leyendaInmadura: "Verdes: inmaduras",
+    mensajeError: MENSAJE_VERDE },
+  { nombre: "Nivel 2 de 2 · Cacao CCN-51", madura: "naranja", inmadura: "roja",
+    leyendaMadura: "Naranjas: maduras", leyendaInmadura: "Rojas: inmaduras",
+    mensajeError: MENSAJE_ROJA }
+];
+
+// Paletas de las mazorcas: sombreado, iluminación, borde y nervaduras.
+const COLORES = {
+  amarilla: { gradiente: ["#e9a92a","#ffe178","#e9a11c"], contorno: "#b77b20", centro: "#f9bb39", nervio: "#d28c22" },
+  verde: { gradiente: ["#388136","#a8df52","#4d9b32"], contorno: "#285b2b", centro: "#7bbf3b", nervio: "#3f872c" },
+  naranja: { gradiente: ["#e77513","#ffc148","#f28b19"], contorno: "#a94f19", centro: "#f8a126", nervio: "#cc6319" },
+  roja: { gradiente: ["#942b37","#f67e80","#bd303b"], contorno: "#761f2e", centro: "#df5058", nervio: "#ae303c" }
+};
+const marcador = document.getElementById("puntaje");
+const marcadorRecord = document.getElementById("mejorPuntaje");
+const reloj = document.getElementById("tiempo");
+const contadorVidas = document.getElementById("vidas");
+const aviso = document.getElementById("aviso");
+const pantalla = document.getElementById("pantalla");
+const escena = document.getElementById("escena");
+const nombreNivel = document.getElementById("nombreNivel");
+const leyendaMadura = document.getElementById("leyendaMadura");
+const leyendaInmadura = document.getElementById("leyendaInmadura");
+const datoCacao = document.getElementById("datoCacao");
+const titulo = document.getElementById("tituloPantalla");
+const mensaje = document.getElementById("mensaje");
+const boton = document.getElementById("empezar");
+
+const canasta = { x: 0, y: Y_CANASTA_BASE, ancho: 138, alto: 53, velocidad: 560 };
+const teclas = { ArrowLeft: false, ArrowRight: false };
+let jugando = false, puntos = 0, vidas = VIDAS_INICIALES;
+let mejorPuntaje = cargarRecord();
+let punteroActivo = null;
+let contextoAudio = null;
+let nivel = 0, etapa = "inicio";
+let inicio = 0, anterior = 0, siguiente = 0, avisoHasta = 0;
+let mazorcas = [], destellos = [], tiposPendientes = [], animacion = null;
+
+// Controles con el teclado.
+document.addEventListener("keydown", e => {
+  if (jugando && e.key in teclas) {
+    e.preventDefault();
+    teclas[e.key] = true;
+  }
+});
+document.addEventListener("keyup", e => {
+  if (e.key in teclas) teclas[e.key] = false;
+});
+window.addEventListener("blur", () => {
+  teclas.ArrowLeft = teclas.ArrowRight = false;
+  soltarPuntero();
+});
+
+// Controles táctiles y arrastre con el ratón: las coordenadas de pantalla
+// se convierten a las dimensiones originales del lienzo.
+function limitarCanasta(x) {
+  return Math.max(0, Math.min(W - canasta.ancho, x));
+}
+
+// Ajusta la geometría del juego al espacio real de la pantalla.
+// En vertical se usa un lienzo lógico más estrecho para obtener mazorcas
+// de mayor tamaño visual sin deformarlas. En escritorio se conserva 960 × 540.
+function ajustarEscena() {
+  const vertical = window.matchMedia("(max-width: 767px) and (orientation: portrait)").matches;
+  const rect = canvas.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0) return;
+  const nuevoW = vertical ? ANCHO_VERTICAL : ANCHO_BASE;
+  const nuevoH = vertical ? Math.round(nuevoW * rect.height / rect.width) : ALTO_BASE;
+  const dpr = vertical ? Math.min(3, Math.max(1, window.devicePixelRatio || 1)) : 1;
+  const pixelesW = vertical ? Math.round(rect.width * dpr) : ANCHO_BASE;
+  const pixelesH = vertical ? Math.round(rect.height * dpr) : ALTO_BASE;
+
+  if (W !== nuevoW || H !== nuevoH) {
+    const escalaX = nuevoW / W;
+    const yAnterior = canasta.y;
+    const yNueva = nuevoH - (ALTO_BASE - Y_CANASTA_BASE);
+
+    // Conservar la posición relativa de la canasta y las mazorcas.
+    const centro = (canasta.x + canasta.ancho / 2) * escalaX;
+    for (const m of mazorcas) {
+      m.x = Math.max(m.radio, Math.min(nuevoW - m.radio, m.x * escalaX));
+      // Mantener el mismo tiempo de caída hasta la boca de la canasta.
+      const factor = (yNueva + m.radio * .3) / (yAnterior + m.radio * .3);
+      m.y = -m.radio * 1.5 + (m.y + m.radio * 1.5) * factor;
+      m.velocidad *= factor;
+    }
+    for (const d of destellos) {
+      d.x *= escalaX;
+      d.y += yNueva - yAnterior;
+    }
+    W = nuevoW;
+    H = nuevoH;
+    canasta.y = yNueva;
+    canasta.x = limitarCanasta(centro - canasta.ancho / 2);
+  }
+
+  formatoVertical = vertical;
+  if (canvas.width !== pixelesW) canvas.width = pixelesW;
+  if (canvas.height !== pixelesH) canvas.height = pixelesH;
+  // Resolución nítida en pantallas de alta densidad sin cambiar las colisiones.
+  ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+  dibujar();
+}
+
+function moverCanastaConPuntero(evento) {
+  const rect = canvas.getBoundingClientRect();
+  if (rect.width <= 0) return;
+  const x = (evento.clientX - rect.left) * W / rect.width;
+  canasta.x = limitarCanasta(x - canasta.ancho / 2);
+}
+
+function soltarPuntero() {
+  const id = punteroActivo;
+  punteroActivo = null;
+  if (id !== null && canvas.hasPointerCapture(id)) {
+    canvas.releasePointerCapture(id);
+  }
+}
+
+canvas.addEventListener("pointerdown", evento => {
+  if (!jugando || punteroActivo !== null ||
+      (evento.pointerType === "mouse" && evento.button !== 0)) return;
+  evento.preventDefault();
+  activarAudio();
+  punteroActivo = evento.pointerId;
+  canvas.setPointerCapture(punteroActivo);
+  moverCanastaConPuntero(evento);
+});
+
+canvas.addEventListener("pointermove", evento => {
+  if (!jugando || evento.pointerId !== punteroActivo) return;
+  evento.preventDefault();
+  moverCanastaConPuntero(evento);
+});
+
+for (const tipo of ["pointerup", "pointercancel", "lostpointercapture"]) {
+  canvas.addEventListener(tipo, evento => {
+    if (evento.pointerId === punteroActivo) soltarPuntero();
+  });
+}
+
+// Récord local: se carga al abrir el archivo y se guarda inmediatamente
+// cuando el jugador supera su mejor puntaje.
+function cargarRecord() {
+  try {
+    const guardado = Number(window.localStorage.getItem(CLAVE_RECORD));
+    return Number.isSafeInteger(guardado) && guardado >= 0 ? guardado : 0;
+  } catch {
+    // Si el navegador bloquea el almacenamiento, el juego sigue funcionando.
+    return 0;
+  }
+}
+
+function actualizarRecord() {
+  mejorPuntaje = Math.max(mejorPuntaje, cargarRecord());
+  if (puntos > mejorPuntaje) {
+    mejorPuntaje = puntos;
+    try { window.localStorage.setItem(CLAVE_RECORD, String(mejorPuntaje)); }
+    catch { /* El récord permanece en memoria durante esta sesión. */ }
+  }
+  marcadorRecord.textContent = mejorPuntaje;
+}
+
+// Efectos sonoros suaves, generados por el navegador, sin archivos externos.
+// Se habilitan con un clic o toque para respetar las políticas de reproducción.
+function activarAudio() {
+  try {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return;
+    if (!contextoAudio) contextoAudio = new Audio();
+    if (contextoAudio.state === "suspended") contextoAudio.resume().catch(() => {});
+  } catch { /* La ausencia de audio no interrumpe la partida. */ }
+}
+
+function reproducirSonido(acierto) {
+  if (!contextoAudio || contextoAudio.state !== "running") return;
+  try {
+    const inicioSonido = contextoAudio.currentTime;
+    const duracion = acierto ? .15 : .19;
+    const oscilador = contextoAudio.createOscillator();
+    const volumen = contextoAudio.createGain();
+    oscilador.type = "sine";
+    oscilador.frequency.setValueAtTime(acierto ? 550 : 280, inicioSonido);
+    oscilador.frequency.exponentialRampToValueAtTime(acierto ? 760 : 175, inicioSonido + duracion);
+    volumen.gain.setValueAtTime(.0001, inicioSonido);
+    volumen.gain.linearRampToValueAtTime(.045, inicioSonido + .015);
+    volumen.gain.exponentialRampToValueAtTime(.0001, inicioSonido + duracion);
+    oscilador.connect(volumen);
+    volumen.connect(contextoAudio.destination);
+    oscilador.onended = () => { oscilador.disconnect(); volumen.disconnect(); };
+    oscilador.start(inicioSonido);
+    oscilador.stop(inicioSonido + duracion + .01);
+  } catch { /* El sonido es opcional para el funcionamiento del juego. */ }
+}
+
+function redondeado(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function elipse(x, y, rx, ry, color) {
+  ctx.beginPath();
+  ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+
+function colina(color, base, alto, amplitud, desplazamiento) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(0, H);
+  for (let x = 0; x <= W; x += 5)
+    ctx.lineTo(x, base + Math.sin(x / amplitud + desplazamiento) * alto);
+  ctx.lineTo(W, H);
+  ctx.closePath();
+  ctx.fill();
+}
+
+function dibujarArbol(x, y, escala) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(escala, escala);
+  ctx.lineCap = "round";
+  ctx.strokeStyle = "#87614a";
+  ctx.lineWidth = 24;
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -155); ctx.stroke();
+  ctx.lineWidth = 12;
+  ctx.beginPath(); ctx.moveTo(0, -85); ctx.lineTo(-67, -155); ctx.moveTo(0, -105); ctx.lineTo(65, -165); ctx.stroke();
+  elipse(-53, -172, 86, 61, "#39855a");
+  elipse(58, -168, 83, 62, "#39855a");
+  elipse(-2, -202, 87, 64, "#4d9e60");
+  elipse(-74, -192, 64, 37, "#65ad61");
+  elipse(51, -204, 64, 38, "#70b969");
+  ctx.restore();
+}
+
+// Paisaje: cielo, colinas y árboles de la plantación.
+// Las posiciones del mismo paisaje se adaptan al escenario vertical.
+function fondo() {
+  const sx = W / ANCHO_BASE, sy = H / ALTO_BASE;
+  const escala = formatoVertical ? .72 : 1;
+  const cielo = ctx.createLinearGradient(0, 0, 0, H);
+  cielo.addColorStop(0, "#afe8df");
+  cielo.addColorStop(1, "#f5efb9");
+  ctx.fillStyle = cielo; ctx.fillRect(0, 0, W, H);
+  elipse(782 * sx, 92 * sy, 57 * escala, 57 * escala, "#fff3a4");
+  for (const [x, y] of [[170, 92], [498, 66], [880, 160]]) {
+    elipse(x * sx - 31 * escala, y * sy + 4 * escala, 41 * escala, 16 * escala, "#ffffffbb");
+    elipse(x * sx, y * sy - 5 * escala, 34 * escala, 26 * escala, "#ffffffbb");
+    elipse(x * sx + 37 * escala, y * sy + 4 * escala, 45 * escala, 15 * escala, "#ffffffbb");
+  }
+  colina("#92c899", 304 * sy, 49 * sy, 110 * sx, .3);
+  colina("#73b880", 343 * sy, 41 * sy, 94 * sx, 1.8);
+  colina("#5ca26c", 398 * sy, 38 * sy, 128 * sx, 4.2);
+  dibujarArbol(56 * sx, 425 * sy, 1.2 * escala);
+  dibujarArbol(904 * sx, 423 * sy, 1.18 * escala);
+  colina("#a5c96d", 458 * sy, 8 * sy, 85 * sx, 1);
+  ctx.fillStyle = "#b6d57b"; ctx.fillRect(0, 481 * sy, W, H - 481 * sy);
+  for (let i = 0; i < 32; i++) {
+    const x = (i * 137 + 39) % W, y = (491 + (i * 17 % 43)) * sy;
+    ctx.strokeStyle = "#78b05c"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 3, y - 8); ctx.moveTo(x, y); ctx.lineTo(x + 5, y - 6); ctx.stroke();
+  }
+}
+
+// Dibujar las mazorcas con el color correspondiente a su variedad.
+function dibujarMazorca(m) {
+  ctx.save();
+  ctx.translate(m.x, m.y);
+  ctx.rotate(m.angulo);
+  const r = m.radio;
+  ctx.strokeStyle = "#6b7c36"; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(0, -r * 1.05); ctx.lineTo(2, -r * 1.42); ctx.stroke();
+  const paleta = COLORES[m.tipo];
+  const color = ctx.createLinearGradient(-r, 0, r, 0);
+  color.addColorStop(0, paleta.gradiente[0]);
+  color.addColorStop(.42, paleta.gradiente[1]);
+  color.addColorStop(1, paleta.gradiente[2]);
+  ctx.beginPath();
+  ctx.moveTo(0, -r * 1.2);
+  ctx.bezierCurveTo(r * 1.14, -r, r * 1.18, r * .5, 0, r * 1.2);
+  ctx.bezierCurveTo(-r * 1.18, r * .5, -r * 1.14, -r, 0, -r * 1.2);
+  ctx.fillStyle = color; ctx.fill();
+  ctx.lineWidth = 2; ctx.strokeStyle = paleta.contorno; ctx.stroke();
+  for (let i = -1; i <= 1; i++) {
+    ctx.beginPath(); ctx.moveTo(0, -r * 1.1);
+    ctx.quadraticCurveTo(i * r * .9, 0, 0, r * 1.08);
+    ctx.strokeStyle = i === 0 ? paleta.centro : paleta.nervio;
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// Canasta: boca, cuerpo y tejido.
+function dibujarCanasta() {
+  const { x, y, ancho: w, alto: h } = canasta;
+  elipse(x + w / 2, y + h + 6, w * .52, 10, "#426b3c30");
+  ctx.fillStyle = "#935b2d";
+  ctx.beginPath(); ctx.moveTo(x, y + 5); ctx.lineTo(x + w, y + 5);
+  ctx.lineTo(x + w - 16, y + h); ctx.lineTo(x + 16, y + h); ctx.closePath(); ctx.fill();
+  ctx.save(); ctx.clip();
+  ctx.lineWidth = 7; ctx.strokeStyle = "#c28b4a";
+  for (let i = 0; i < w + 45; i += 17) {
+    ctx.beginPath(); ctx.moveTo(x + i - 22, y); ctx.lineTo(x + i + 6, y + h); ctx.stroke();
+  }
+  ctx.lineWidth = 5; ctx.strokeStyle = "#d9a865";
+  for (let i = 15; i < h; i += 13) {
+    ctx.beginPath(); ctx.moveTo(x, y + i); ctx.lineTo(x + w, y + i); ctx.stroke();
+  }
+  ctx.restore();
+  redondeado(x - 5, y - 3, w + 10, 15, 7);
+  ctx.fillStyle = "#e7bd79"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "#94602e"; ctx.stroke();
+}
+
+function dibujar() {
+  fondo();
+  mazorcas.forEach(dibujarMazorca);
+  dibujarCanasta();
+  for (const d of destellos) {
+    ctx.save();
+    ctx.globalAlpha = Math.min(1, d.vida * 2);
+    ctx.font = "bold 28px system-ui";
+    ctx.textAlign = "center";
+    ctx.fillStyle = d.madura ? "#fff6a9" : "#fff0e4";
+    ctx.strokeStyle = d.madura ? "#34613a" : "#a63a26";
+    ctx.lineWidth = 5;
+    const texto = d.madura ? "+10" : "-1 vida";
+    ctx.strokeText(texto, d.x, d.y);
+    ctx.fillText(texto, d.x, d.y);
+    ctx.restore();
+  }
+}
+
+// Mezcla de 3 mazorcas maduras y 2 inmaduras por cada grupo de 5,
+// en orden aleatorio para que el jugador practique ambas decisiones.
+function nuevaMazorca() {
+  if (!tiposPendientes.length) {
+    const { madura, inmadura } = NIVELES[nivel];
+    tiposPendientes = [madura, madura, madura, inmadura, inmadura];
+    for (let i = tiposPendientes.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [tiposPendientes[i], tiposPendientes[j]] = [tiposPendientes[j], tiposPendientes[i]];
+    }
+  }
+  const radio = 19 + Math.random() * 5;
+  mazorcas.push({
+    tipo: tiposPendientes.pop(),
+    x: radio + 15 + Math.random() * (W - 2 * (radio + 15)),
+    y: -radio * 1.5,
+    radio,
+    velocidad: (160 + Math.random() * 100) *
+      (canasta.y + radio * .3) / (Y_CANASTA_BASE + radio * .3),
+    angulo: (Math.random() - .5) * .45,
+    cruzo: false
+  });
+}
+
+// Mensaje educativo al recoger una mazorca.
+function mostrarAviso(tipo, ahora) {
+  const madura = tipo === NIVELES[nivel].madura;
+  aviso.textContent = madura ? MENSAJE_MADURA : NIVELES[nivel].mensajeError;
+  aviso.className = "aviso " + (madura ? "acierto" : "error");
+  aviso.hidden = false;
+  avisoHasta = ahora + 1800;
+}
+
+function actualizarLeyenda() {
+  const datos = NIVELES[nivel];
+  nombreNivel.textContent = datos.nombre;
+  leyendaMadura.textContent = datos.leyendaMadura;
+  leyendaInmadura.textContent = datos.leyendaInmadura;
+  leyendaMadura.className = "referencia " + datos.madura;
+  leyendaInmadura.className = "referencia " + datos.inmadura;
+}
+
+// Empezar una nueva partida: comenzar desde el nivel 1.
+function empezar() {
+  puntos = 0;
+  vidas = VIDAS_INICIALES;
+  iniciarNivel(0);
+}
+
+// Cada nivel dura 30 segundos. Se conservan el puntaje y las vidas.
+function iniciarNivel(indice) {
+  document.getElementById("creditos").hidden = true;
+  if (animacion !== null) cancelAnimationFrame(animacion);
+  soltarPuntero();
+  nivel = indice;
+  etapa = "jugando";
+  jugando = true;
+  actualizarLeyenda();
+  tiposPendientes = [];
+  avisoHasta = 0;
+  aviso.hidden = true;
+  aviso.textContent = "";
+  contadorVidas.textContent = "♥ " + vidas;
+  inicio = anterior = performance.now();
+  siguiente = inicio;
+  mazorcas = [];
+  destellos = [];
+  canasta.x = (W - canasta.ancho) / 2;
+  teclas.ArrowLeft = teclas.ArrowRight = false;
+  marcador.textContent = puntos;
+  actualizarRecord();
+  reloj.textContent = DURACION + " s";
+  datoCacao.hidden = true;
+  pantalla.hidden = true;
+  escena.classList.remove("con-pantalla");
+  ajustarEscena();
+  animacion = requestAnimationFrame(actualizar);
+}
+
+// Pausa educativa: no corre el reloj hasta que se pulse Continuar.
+function mostrarIntermedio() {
+  jugando = false;
+  soltarPuntero();
+  etapa = "intermedio";
+  animacion = null;
+  aviso.hidden = true;
+  reloj.textContent = "0 s";
+  titulo.textContent = "¡Nivel 1 completado!";
+  datoCacao.hidden = false;
+  mensaje.textContent = "Nivel 2 (CCN-51): atrapa las mazorcas naranjas maduras y evita las rojas, que aún no están listas.";
+  boton.textContent = "Continuar al nivel 2";
+  pantalla.hidden = false;
+  escena.classList.add("con-pantalla");
+  boton.focus();
+}
+
+// Fin de la partida, por completar el nivel 2 o perder las tres vidas.
+function terminar(porVidas = false) {
+  jugando = false;
+  soltarPuntero();
+  etapa = "final";
+  animacion = null;
+  aviso.hidden = true;
+  datoCacao.hidden = true;
+  if (!porVidas) reloj.textContent = "0 s";
+  titulo.textContent = porVidas ? "¡Te quedaste sin vidas!" : "¡Completaste los dos niveles!";
+  mensaje.textContent = (porVidas ? NIVELES[nivel].mensajeError + ". " : "") +
+    "Conseguiste " + puntos + " puntos y cosechaste " +
+    (puntos / 10) + " mazorcas maduras.";
+  boton.textContent = "Volver a jugar";
+  document.getElementById("creditos").hidden = false;
+  pantalla.hidden = false;
+  escena.classList.add("con-pantalla");
+  boton.focus();
+}
+
+function actualizar(ahora) {
+  if (!jugando) return;
+  const restante = Math.max(0, DURACION - (ahora - inicio) / 1000);
+  reloj.textContent = Math.ceil(restante) + " s";
+  if (restante <= 0) {
+    if (nivel === 0) mostrarIntermedio();
+    else terminar();
+    return;
+  }
+  if (ahora >= avisoHasta) aviso.hidden = true;
+  const dt = Math.min((ahora - anterior) / 1000, .05);
+  anterior = ahora;
+
+  // Las flechas siguen funcionando junto con el nuevo control táctil.
+  const direccion = Number(teclas.ArrowRight) - Number(teclas.ArrowLeft);
+  canasta.x += direccion * canasta.velocidad * dt *
+    (W - canasta.ancho) / (ANCHO_BASE - canasta.ancho);
+  canasta.x = limitarCanasta(canasta.x);
+
+  // Aparecen nuevas mazorcas a intervalos regulares.
+  if (ahora >= siguiente) {
+    nuevaMazorca();
+    siguiente = ahora + 720 + Math.random() * 280;
+  }
+
+  // Detectar si una mazorca alcanza la boca de la canasta.
+  mazorcas = mazorcas.filter(m => {
+    if (vidas === 0) return false;
+    m.y += m.velocidad * dt;
+    if (!m.cruzo && m.y + m.radio * 1.2 >= canasta.y) {
+      m.cruzo = true;
+      if (m.x + m.radio > canasta.x &&
+          m.x - m.radio < canasta.x + canasta.ancho) {
+        const madura = m.tipo === NIVELES[nivel].madura;
+        if (!madura) {
+          vidas = Math.max(0, vidas - 1);
+          contadorVidas.textContent = "♥ " + vidas;
+        } else {
+          puntos += 10;
+          marcador.textContent = puntos;
+          actualizarRecord();
+        }
+        mostrarAviso(m.tipo, ahora);
+        reproducirSonido(madura);
+        destellos.push({ x: m.x, y: canasta.y - 15, vida: .8, madura });
+        return false;
+      }
+    }
+    return m.y - m.radio * 1.2 < H;
+  });
+  destellos = destellos.filter(d => {
+    d.y -= 45 * dt; d.vida -= dt; return d.vida > 0;
+  });
+  dibujar();
+  if (vidas === 0) { terminar(true); return; }
+  animacion = requestAnimationFrame(actualizar);
+}
+
+boton.addEventListener("click", () => {
+  activarAudio();
+  if (etapa === "intermedio") iniciarNivel(1);
+  else if (etapa !== "jugando") empezar();
+});
+canasta.x = (W - canasta.ancho) / 2;
+marcadorRecord.textContent = mejorPuntaje;
+ajustarEscena();
+window.addEventListener("resize", ajustarEscena);
+if (typeof ResizeObserver !== "undefined") {
+  const observadorEscena = new ResizeObserver(ajustarEscena);
+  observadorEscena.observe(escena);
+}
+</script>
+</body>
+</html>
