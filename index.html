@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Inge Hernán: juegos y aplicaciones</title>
+<meta name="description" content="Prueba los juegos y aplicaciones de El Inge Hernán. Videojuegos, robótica e IA, explicados fácil.">
+<meta property="og:title" content="Juegos y aplicaciones de El Inge Hernán">
+<meta property="og:description" content="Elige uno, pruébalo y mira cómo se hizo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--naranja:#ff7a0f;--negro:#000;--panel:#171717;--linea:#333;--blanco:#fff;--gris:#c9c9c9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--negro);color:var(--blanco);font:500 17px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
+.ancho{max-width:1180px;margin:auto;padding-inline:max(5vw,16px)}
+header{background:var(--negro);padding-block:18px}
+header img{display:block;width:min(300px,70vw);height:auto}
+.hero{background:var(--naranja);color:#111;overflow:hidden}
+.hero .ancho{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:end}
+.hero .t{padding-block:clamp(28px,5vw,64px)}
+h1{font-size:clamp(34px,5.6vw,64px);line-height:1.05;margin:0 0 12px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.hero p{margin:0 0 26px;font-size:clamp(17px,2vw,21px);max-width:34ch}
+.hero img{display:block;width:100%;max-width:330px;height:430px;object-fit:cover;object-position:top;margin:24px auto 0}
+.filtros{display:flex;flex-wrap:wrap;gap:10px}
+.filtros button{font:700 17px Poppins,system-ui,sans-serif;min-height:52px;padding:10px 20px;border:3px solid #111;border-radius:14px;background:transparent;color:#111;cursor:pointer}
+.filtros button[aria-pressed=true]{background:#111;color:#fff}
+.filtros button span{opacity:.75;margin-left:6px}
+main{padding-block:clamp(32px,5vw,60px)}
+h2{font-size:clamp(24px,3vw,34px);margin:0 0 22px;line-height:1.15}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:24px;list-style:none;margin:0;padding:0}
+.lista li{background:var(--panel);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.lista img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;background:#222}
+.c{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+h3{margin:0;font-size:22px;line-height:1.2}.c p{margin:0;color:var(--gris)}.c small{font-size:14px;color:var(--gris)}
+.b{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:12px}
+.b a{display:inline-flex;align-items:center;min-height:46px;padding:8px 20px;border-radius:12px;font-weight:700;text-decoration:none}
+.b .ir{background:var(--naranja);color:#111}.b .ver{color:#fff;box-shadow:inset 0 0 0 2px #666}
+.b a:hover{filter:brightness(1.12)}:focus-visible{outline:3px solid #fff;outline-offset:3px}.hero :focus-visible{outline-color:#111}
+footer{border-top:1px solid var(--linea);padding-block:32px 48px}footer nav{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:8px}
+footer a{color:var(--naranja);font-weight:700;padding-block:10px}footer p{margin:0}
+@media(max-width:720px){.hero .ancho{grid-template-columns:1fr;gap:0}.hero .t{padding-bottom:0}.hero img{height:250px;max-width:200px;margin-top:20px}.filtros button{flex:1 1 44%;padding-inline:10px;font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="ancho"><img src="img/logo.png" width="760" height="318" alt="El Inge Hernán. Educación, tecnología, emprendimiento"></div></header>
+<section class="hero"><div class="ancho">
+  <div class="t"><h1>¿Qué quieres probar hoy?</h1><p>Elige uno, pruébalo y mira cómo se hizo.</p><div class="filtros" id="filtros" role="group" aria-label="Filtrar proyectos"></div></div>
+  <img src="img/hernan.webp" alt="El Inge Hernán en versión amigurumi">
+</div></section>
+<main class="ancho"><h2 id="titulo" aria-live="polite"></h2><ul class="lista" id="lista"></ul></main>
+<footer><div class="ancho"><p>Videojuegos, robótica e IA, explicados fácil.</p><nav aria-label="Redes y cursos">
+<a href="https://www.youtube.com/@elingehernan">YouTube</a><a href="https://www.tiktok.com/@elingehernan">TikTok</a><a href="https://www.instagram.com/elingehernan/">Instagram</a><a href="https://www.facebook.com/elingehernan">Facebook</a><a href="https://educalab.ec">Cursos en EducaLab.EC</a></nav></div></footer>
+<script src="proyectos.js"></script>
+<script>
+const TIPOS={todo:["Todo","Todo lo que puedes probar"],juego:["Juegos","Juegos"],aplicacion:["Aplicaciones","Aplicaciones"],estudiantes:["De mis estudiantes","Hecho por mis estudiantes"]};
+const e=(t,p={},...h)=>{const n=Object.assign(document.createElement(t),p);n.append(...h);return n};
+const $=i=>document.getElementById(i);
+function ver(tipo){
+  if(!TIPOS[tipo])tipo="todo";
+  $("titulo").textContent=TIPOS[tipo][1];
+  for(const b of $("filtros").children)b.setAttribute("aria-pressed",b.dataset.t===tipo);
+  $("lista").replaceChildren(...PROYECTOS.filter(p=>tipo==="todo"||p.tipo===tipo).map(p=>{
+    const fuera=/^https?:/.test(p.enlace),o=fuera?{target:"_blank",rel:"noopener"}:{};
+    const b=e("div",{className:"b"},e("a",{className:"ir",href:p.enlace,...o,ariaLabel:(p.tipo==="juego"?"Jugar ":"Abrir ")+p.nombre},p.tipo==="juego"?"Jugar":"Abrir"));
+    if(p.video)b.append(e("a",{className:"ver",href:p.video,target:"_blank",rel:"noopener",ariaLabel:"Ver cómo se hizo "+p.nombre},"Ver cómo se hizo"));
+    return e("li",{},e("img",{src:p.imagen,alt:"",width:800,height:500}),e("div",{className:"c"},e("h3",{},p.nombre),e("p",{},p.texto),e("small",{},"Hecho con "+p.hechoCon),b));
+  }));
+}
+for(const t in TIPOS){const n=t==="todo"?PROYECTOS.length:PROYECTOS.filter(p=>p.tipo===t).length;if(!n)continue;
+  $("filtros").append(Object.assign(e("button",{type:"button",onclick:()=>{history.replaceState(null,"",t==="todo"?"#":"#"+t);ver(t)}},TIPOS[t][0],e("span",{},String(n)))));$("filtros").lastChild.dataset.t=t}
+ver(location.hash.slice(1));addEventListener("hashchange",()=>ver(location.hash.slice(1)));
+</script>
+</body>
+</html>
