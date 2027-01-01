@@ -44,7 +44,8 @@ const PROYECTOS = [
     autores: "Estudiantes de Aplicaciones Web, EPN",
     hechoCon: "HTML y JavaScript",
     imagen: "img/viaje-de-un-condor.jpg",
-    enlace: "juegos/viaje-de-un-condor/"
+    enlace: "juegos/viaje-de-un-condor/",
+    video: "https://youtu.be/H8pPFqqK-Q0"
   },
   {
     nombre: "Kuntur, Alas del Ande",
@@ -71,7 +72,8 @@ const PROYECTOS = [
     autores: "Estudiantes de Aplicaciones Web, EPN",
     hechoCon: "HTML y JavaScript",
     imagen: "img/guardianes-low-poly.jpg",
-    enlace: "juegos/guardianes-low-poly/"
+    enlace: "juegos/guardianes-low-poly/",
+    video: "https://youtu.be/SVxbsa7vlRA"
   },
   {
     nombre: "El oso de anteojos y el bosque",
@@ -80,7 +82,8 @@ const PROYECTOS = [
     autores: "Estudiantes de Programación I, EPN",
     hechoCon: "Scratch",
     imagen: "img/museo-oso.jpg",
-    enlace: "juegos/museo-oso/"
+    enlace: "juegos/museo-oso/",
+    video: "https://youtu.be/veR-aII1I9U"
   },
   {
     nombre: "El ascenso de la rana picturata",
@@ -89,7 +92,8 @@ const PROYECTOS = [
     autores: "Estudiantes de Programación I, EPN",
     hechoCon: "Scratch",
     imagen: "img/museo-rana.jpg",
-    enlace: "juegos/museo-rana/"
+    enlace: "juegos/museo-rana/",
+    video: "https://youtu.be/Bs9M_2yZBus"
   },
   {
     nombre: "Preñadilla Rush",
@@ -98,7 +102,8 @@ const PROYECTOS = [
     autores: "Estudiantes de Programación I, EPN",
     hechoCon: "Scratch",
     imagen: "img/museo-prenadilla.jpg",
-    enlace: "juegos/museo-prenadilla/"
+    enlace: "juegos/museo-prenadilla/",
+    video: "https://youtu.be/Qyl3LUIvcj4"
   },
   {
     nombre: "El guardián de la selva",
@@ -107,7 +112,8 @@ const PROYECTOS = [
     autores: "Estudiantes de Programación I, EPN",
     hechoCon: "Scratch",
     imagen: "img/museo-murcielago.jpg",
-    enlace: "juegos/museo-murcielago/"
+    enlace: "juegos/museo-murcielago/",
+    video: "https://youtu.be/A_ayH1Qhu5g"
   },
   {
     nombre: "Colibrí: flores y energía",
@@ -116,7 +122,8 @@ const PROYECTOS = [
     autores: "Estudiantes de Programación I, EPN",
     hechoCon: "Scratch",
     imagen: "img/museo-colibri.jpg",
-    enlace: "juegos/museo-colibri/"
+    enlace: "juegos/museo-colibri/",
+    video: "https://youtu.be/S-2pxAf3NMY"
   },
   {
     nombre: "Camino al río",
@@ -125,7 +132,8 @@ const PROYECTOS = [
     autores: "Estudiantes de Programación I, EPN",
     hechoCon: "Scratch",
     imagen: "img/museo-tortuga.jpg",
-    enlace: "juegos/museo-tortuga/"
+    enlace: "juegos/museo-tortuga/",
+    video: "https://youtu.be/LXe5lRNRq4Q"
   },
   {
     nombre: "Lagartija pinocho en peligro",
@@ -134,7 +142,8 @@ const PROYECTOS = [
     autores: "Estudiantes de Programación I, EPN",
     hechoCon: "Scratch",
     imagen: "img/museo-lagartija.jpg",
-    enlace: "juegos/museo-lagartija/"
+    enlace: "juegos/museo-lagartija/",
+    video: "https://youtu.be/BxEVugGkmvc"
   },
   {
     nombre: "El cazador nocturno",
@@ -143,7 +152,8 @@ const PROYECTOS = [
     autores: "Estudiantes de Programación I, EPN",
     hechoCon: "Scratch",
     imagen: "img/museo-buho.jpg",
-    enlace: "juegos/museo-buho/"
+    enlace: "juegos/museo-buho/",
+    video: "https://youtu.be/ORcqYqcT80E"
   },
   {
     nombre: "En busca de hormigas",
@@ -152,7 +162,8 @@ const PROYECTOS = [
     autores: "Estudiantes de Programación I, EPN",
     hechoCon: "Scratch",
     imagen: "img/museo-hormiguero.jpg",
-    enlace: "juegos/museo-hormiguero/"
+    enlace: "juegos/museo-hormiguero/",
+    video: "https://youtu.be/uxOuxMjUes8"
   },
   {
     nombre: "El jardinero de la selva",
@@ -161,7 +172,8 @@ const PROYECTOS = [
     autores: "Estudiantes de Programación I, EPN",
     hechoCon: "Scratch",
     imagen: "img/museo-tapir.jpg",
-    enlace: "juegos/museo-tapir/"
+    enlace: "juegos/museo-tapir/",
+    video: "https://youtu.be/6dO9M6MqR8I"
   },
   {
     nombre: "Survive EPN",
