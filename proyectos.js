@@ -35,7 +35,8 @@ const PROYECTOS = [
     autores: "Estudiantes de Aplicaciones Web, EPN",
     hechoCon: "HTML y JavaScript. Mejor en computadora",
     imagen: "img/alas-del-paramo.jpg",
-    enlace: "juegos/alas-del-paramo/"
+    enlace: "juegos/alas-del-paramo/",
+    video: "https://youtu.be/rUer3_FM80M"
   },
   {
     nombre: "El Viaje de un Cóndor",
@@ -54,7 +55,8 @@ const PROYECTOS = [
     autores: "Estudiantes de Aplicaciones Web, EPN",
     hechoCon: "HTML y JavaScript",
     imagen: "img/kuntur.jpg",
-    enlace: "juegos/kuntur/"
+    enlace: "juegos/kuntur/",
+    video: "https://youtu.be/NjgmrW_N28g"
   },
   {
     nombre: "Guardianes del Cóndor: la aventura",
@@ -63,7 +65,8 @@ const PROYECTOS = [
     autores: "Estudiantes de Aplicaciones Web, EPN",
     hechoCon: "HTML y JavaScript",
     imagen: "img/guardianes-del-condor.jpg",
-    enlace: "juegos/guardianes-del-condor/"
+    enlace: "juegos/guardianes-del-condor/",
+    video: "https://youtu.be/DYrida41MQM"
   },
   {
     nombre: "Guardianes del Cóndor: low poly",

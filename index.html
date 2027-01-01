@@ -6,7 +6,7 @@
 <title>El Inge Hernán: juegos y aplicaciones</title>
 <meta name="description" content="Prueba los juegos y aplicaciones de El Inge Hernán. Videojuegos, robótica e IA, explicados fácil.">
 <meta property="og:title" content="Juegos y aplicaciones de El Inge Hernán">
-<meta property="og:description" content="Elige uno, pruébalo y mira cómo se hizo.">
+<meta property="og:description" content="Elige uno, pruébalo y mira su video.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -45,7 +45,7 @@ footer a{color:var(--naranja);font-weight:700;padding-block:10px}footer p{margin
 <body>
 <header><div class="ancho"><img src="img/logo.png" width="760" height="318" alt="El Inge Hernán. Educación, tecnología, emprendimiento"></div></header>
 <section class="hero"><div class="ancho">
-  <div class="t"><h1>¿Qué quieres probar hoy?</h1><p>Elige uno, pruébalo y mira cómo se hizo.</p><div class="filtros" id="filtros" role="group" aria-label="Filtrar proyectos"></div></div>
+  <div class="t"><h1>¿Qué quieres probar hoy?</h1><p>Elige uno, pruébalo y mira su video.</p><div class="filtros" id="filtros" role="group" aria-label="Filtrar proyectos"></div></div>
   <img src="img/hernan.webp" alt="El Inge Hernán en versión amigurumi">
 </div></section>
 <main class="ancho"><h2 id="titulo" aria-live="polite"></h2><ul class="lista" id="lista"></ul></main>
@@ -64,7 +64,8 @@ function ver(tipo){
   $("lista").replaceChildren(...PROYECTOS.filter(p=>tipo==="todo"||es(p,tipo)).map(p=>{
     const fuera=/^https?:/.test(p.enlace),o=fuera?{target:"_blank",rel:"noopener"}:{};
     const b=e("div",{className:"b"},e("a",{className:"ir",href:p.enlace,...o,ariaLabel:(es(p,"juego")?"Jugar ":"Abrir ")+p.nombre},es(p,"juego")?"Jugar":"Abrir"));
-    if(p.video)b.append(e("a",{className:"ver",href:p.video,target:"_blank",rel:"noopener",ariaLabel:"Ver cómo se hizo "+p.nombre},"Ver cómo se hizo"));
+    const rot=[].concat(p.tipo).includes("estudiantes")?"Ver presentación":"Ver cómo se hizo";
+    if(p.video)b.append(e("a",{className:"ver",href:p.video,target:"_blank",rel:"noopener",ariaLabel:rot+": "+p.nombre},rot));
     return e("li",{},e("img",{loading:"lazy",src:p.imagen,alt:"",width:800,height:500}),e("div",{className:"c"},e("h3",{},p.nombre),e("p",{},p.texto),...(p.autores?[e("small",{className:"por"},p.autores)]:[]),e("small",{},"Hecho con "+p.hechoCon),b));
   }));
 }
