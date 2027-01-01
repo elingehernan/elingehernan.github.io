@@ -50,7 +50,7 @@ footer a{color:var(--naranja);font-weight:700;padding-block:10px}footer p{margin
 </div></section>
 <main class="ancho"><h2 id="titulo" aria-live="polite"></h2><ul class="lista" id="lista"></ul></main>
 <footer><div class="ancho"><p>Videojuegos, robótica e IA, explicados fácil.</p><nav aria-label="Redes y cursos">
-<a href="https://www.youtube.com/@elingehernan">YouTube</a><a href="https://www.tiktok.com/@elingehernan">TikTok</a><a href="https://www.instagram.com/elingehernan/">Instagram</a><a href="https://www.facebook.com/elingehernan">Facebook</a><a href="https://educalab.ec">Cursos en EducaLab.EC</a></nav></div></footer>
+<a href="https://www.youtube.com/@elingehernan">YouTube</a><a href="https://www.tiktok.com/@elingehernan">TikTok</a><a href="https://www.instagram.com/elingehernan/">Instagram</a><a href="https://www.facebook.com/elingehernan">Facebook</a><a href="https://educalab.ec">Cursos en EducaLab.EC</a><a href="https://proscientists.com/autoserviceproec/">Mi taller: AutoServiceProEC</a></nav></div></footer>
 <script src="proyectos.js"></script>
 <script>
 const TIPOS={todo:["Todo","Todo lo que puedes probar"],juego:["Juegos","Juegos"],aplicacion:["Aplicaciones","Aplicaciones"],estudiantes:["De mis estudiantes","Hecho por mis estudiantes"]};
@@ -68,7 +68,7 @@ function ver(tipo){
   }));
 }
 for(const t in TIPOS){const n=t==="todo"?PROYECTOS.length:PROYECTOS.filter(p=>p.tipo===t).length;if(!n)continue;
-  $("filtros").append(Object.assign(e("button",{type:"button",onclick:()=>{history.replaceState(null,"",t==="todo"?"#":"#"+t);ver(t)}},TIPOS[t][0],e("span",{},String(n)))));$("filtros").lastChild.dataset.t=t}
+  $("filtros").append(Object.assign(e("button",{type:"button",onclick:()=>{history.replaceState(null,"",t==="todo"?"#":"#"+t);ver(t)}},TIPOS[t][0]+" ",e("span",{},String(n)))));$("filtros").lastChild.dataset.t=t}
 ver(location.hash.slice(1));addEventListener("hashchange",()=>ver(location.hash.slice(1)));
 </script>
 </body>

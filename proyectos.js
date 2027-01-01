@@ -27,14 +27,6 @@ const PROYECTOS = [
     enlace: "https://scratch.mit.edu/projects/1454293339"
   },
   {
-    nombre: "AutoServiceProEC",
-    tipo: "aplicacion",
-    texto: "La página web de mi taller mecánico a domicilio.",
-    hechoCon: "WordPress",
-    imagen: "img/taller.jpg",
-    enlace: "https://proscientists.com/autoserviceproec/"
-  },
-  {
     nombre: "Tarjetas navideñas con IA",
     tipo: "estudiantes",
     texto: "Mis estudiantes de Aplicaciones Web crearon estas tarjetas con inteligencia artificial.",
