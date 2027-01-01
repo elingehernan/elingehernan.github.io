@@ -28,11 +28,11 @@ h1{font-size:clamp(34px,5.6vw,64px);line-height:1.05;margin:0 0 12px;font-weight
 .filtros button span{opacity:.75;margin-left:6px}
 main{padding-block:clamp(32px,5vw,60px)}
 h2{font-size:clamp(24px,3vw,34px);margin:0 0 22px;line-height:1.15}
-.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:24px;list-style:none;margin:0;padding:0}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:24px;list-style:none;margin:0;padding:0}
 .lista li{background:var(--panel);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
 .lista img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;background:#222}
 .c{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
-h3{margin:0;font-size:22px;line-height:1.2}.c p{margin:0;color:var(--gris)}.c small{font-size:14px;color:var(--gris)}
+h3{margin:0;font-size:22px;line-height:1.2}.c p{margin:0;color:var(--gris)}.c small{font-size:14px;color:var(--gris)}.c .por{color:var(--naranja);font-weight:700}
 .b{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:12px}
 .b a{display:inline-flex;align-items:center;min-height:46px;padding:8px 20px;border-radius:12px;font-weight:700;text-decoration:none}
 .b .ir{background:var(--naranja);color:#111}.b .ver{color:#fff;box-shadow:inset 0 0 0 2px #666}
@@ -55,19 +55,20 @@ footer a{color:var(--naranja);font-weight:700;padding-block:10px}footer p{margin
 <script>
 const TIPOS={todo:["Todo","Todo lo que puedes probar"],juego:["Juegos","Juegos"],aplicacion:["Aplicaciones","Aplicaciones"],estudiantes:["De mis estudiantes","Hecho por mis estudiantes"]};
 const e=(t,p={},...h)=>{const n=Object.assign(document.createElement(t),p);n.append(...h);return n};
+const es=(p,t)=>[].concat(p.tipo).includes(t);
 const $=i=>document.getElementById(i);
 function ver(tipo){
   if(!TIPOS[tipo])tipo="todo";
   $("titulo").textContent=TIPOS[tipo][1];
   for(const b of $("filtros").children)b.setAttribute("aria-pressed",b.dataset.t===tipo);
-  $("lista").replaceChildren(...PROYECTOS.filter(p=>tipo==="todo"||p.tipo===tipo).map(p=>{
+  $("lista").replaceChildren(...PROYECTOS.filter(p=>tipo==="todo"||es(p,tipo)).map(p=>{
     const fuera=/^https?:/.test(p.enlace),o=fuera?{target:"_blank",rel:"noopener"}:{};
-    const b=e("div",{className:"b"},e("a",{className:"ir",href:p.enlace,...o,ariaLabel:(p.tipo==="juego"?"Jugar ":"Abrir ")+p.nombre},p.tipo==="juego"?"Jugar":"Abrir"));
+    const b=e("div",{className:"b"},e("a",{className:"ir",href:p.enlace,...o,ariaLabel:(es(p,"juego")?"Jugar ":"Abrir ")+p.nombre},es(p,"juego")?"Jugar":"Abrir"));
     if(p.video)b.append(e("a",{className:"ver",href:p.video,target:"_blank",rel:"noopener",ariaLabel:"Ver cómo se hizo "+p.nombre},"Ver cómo se hizo"));
-    return e("li",{},e("img",{src:p.imagen,alt:"",width:800,height:500}),e("div",{className:"c"},e("h3",{},p.nombre),e("p",{},p.texto),e("small",{},"Hecho con "+p.hechoCon),b));
+    return e("li",{},e("img",{loading:"lazy",src:p.imagen,alt:"",width:800,height:500}),e("div",{className:"c"},e("h3",{},p.nombre),e("p",{},p.texto),...(p.autores?[e("small",{className:"por"},p.autores)]:[]),e("small",{},"Hecho con "+p.hechoCon),b));
   }));
 }
-for(const t in TIPOS){const n=t==="todo"?PROYECTOS.length:PROYECTOS.filter(p=>p.tipo===t).length;if(!n)continue;
+for(const t in TIPOS){const n=t==="todo"?PROYECTOS.length:PROYECTOS.filter(p=>es(p,t)).length;if(!n)continue;
   $("filtros").append(Object.assign(e("button",{type:"button",onclick:()=>{history.replaceState(null,"",t==="todo"?"#":"#"+t);ver(t)}},TIPOS[t][0]+" ",e("span",{},String(n)))));$("filtros").lastChild.dataset.t=t}
 ver(location.hash.slice(1));addEventListener("hashchange",()=>ver(location.hash.slice(1)));
 </script>
