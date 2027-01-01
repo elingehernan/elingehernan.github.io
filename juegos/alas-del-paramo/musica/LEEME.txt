@@ -1,0 +1,17 @@
+MÚSICA REAL (OPCIONAL)
+======================
+El juego trae música típica ecuatoriana sintetizada (charango, quena, rondador y bombo).
+Si el museo tiene grabaciones con permiso de uso, cópielas en esta carpeta con estos
+nombres exactos (formato MP3). El juego las usa solas; si falta alguna, suena la sintetizada.
+
+  menu.mp3        Portada y mapa               (sugerido: albazo)
+  cuento.mp3      Cuento final                 (sugerido: pasillo)
+  albazo.mp3      Cotopaxi
+  sanjuanito.mp3  Antisana, El Ángel y Cayambe
+  tonada.mp3      Quilotoa y Podocarpus
+  capishca.mp3    Chimborazo
+  danzante.mp3    Sangay
+  pasillo.mp3     Cajas
+  epico.mp3       El Altar (la gran tormenta)
+
+Esto funciona con la versión de carpeta (index.html), no con el archivo único.

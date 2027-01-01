@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El Viaje de un Cóndor · Grupo 02</title>
+  <link rel="preload" href="fonts/atkinson-hyperlegible-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0b1218">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pantallas.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/mapa.css">
+  <link rel="stylesheet" href="css/novela.css">
+  <link rel="stylesheet" href="css/dialogos.css">
+  <link rel="stylesheet" href="css/hud.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <main id="juego" class="juego">
+    <canvas id="lienzo" aria-label="Vuelo del cóndor en perspectiva"></canvas>
+    <div id="duoHud" class="duo-hud" hidden><div><strong id="duoNombre1">Jugador 1</strong><span id="duoPuntos1">0 pts</span></div><div><strong id="duoNombre2">Jugador 2</strong><span id="duoPuntos2">0 pts</span></div></div>
+
+    <header class="hud-sup" aria-label="Estado del juego">
+      <button id="btnPausa" type="button" class="btn-pausa" aria-label="Pausa">❚❚</button>
+      <div class="hud-camino">
+        <span class="etq">Camino al nido</span>
+        <div class="barra progreso"><div id="barProgreso"></div></div>
+      </div>
+      <dl class="hud-datos">
+        <div><dt>Nivel</dt><dd id="nivel">1/3</dd></div>
+        <div><dt>Altitud</dt><dd id="altitud">3 800 m</dd></div>
+        <div><dt>Datos</dt><dd id="datos">0/14</dd></div>
+      </dl>
+    </header>
+
+    <footer class="hud-inf" aria-label="Energía, vidas y puntos">
+      <div class="hud-lado"><span class="etq">Vidas</span><strong id="vidas" class="vidas" aria-label="Vidas"></strong></div>
+      <div class="hud-energia"><span class="etq">Energía</span><div class="barra"><div id="barEnergia"></div></div></div>
+      <div class="hud-lado"><span class="etq">Puntos</span><strong id="puntos">0</strong></div>
+    </footer>
+
+    <button id="btnPica" type="button" class="btn-pica">Picada ↓</button>
+
+    <aside id="aviso" class="aviso" role="status" aria-live="polite" hidden>
+      <h2 id="avisoTitulo"></h2><p id="avisoTexto"></p><small id="avisoFuente"></small>
+    </aside>
+
+    <section id="menu" class="pantalla" aria-label="Menú principal">
+      <canvas id="escenaMenu" aria-hidden="true"></canvas>
+      <h1 class="logo" id="tMenu"><span>El Viaje de un</span>Cóndor</h1>
+      <nav id="menuPrincipal" class="menu-lista" aria-label="Menú principal">
+        <button id="btnNuevo" type="button">Nuevo juego</button>
+        <button id="btnContinuar" type="button" disabled>Continuar</button>
+        <button id="btnPuntajesMenu" type="button">Puntajes</button>
+        <button id="btnSalir" type="button">Salir</button>
+      </nav>
+      <nav id="menuModo" class="menu-lista" aria-label="Número de jugadores" hidden>
+        <button id="btnUn" type="button">Un jugador</button>
+        <button id="btnDos" type="button">Dos jugadores</button>
+        <button id="btnVolverModo" type="button" data-atras>Volver</button>
+      </nav>
+      <button id="btnAjustesMenu" type="button" class="icono" aria-label="Ajustes"><i class="ico-engranaje"></i></button>
+    </section>
+
+    <section id="nombres" class="pantalla" aria-labelledby="tNombres" hidden>
+      <div class="tarjeta">
+        <h2 id="tNombres">¿Cómo te llamas?</h2>
+        <div class="jugadores-inicio">
+          <label>Jugador 1<input id="nombreJ1" maxlength="20" value="Jugador 1" autocomplete="off"></label>
+          <label id="campoJugador2">Jugador 2<input id="nombreJ2" maxlength="20" value="Jugador 2" autocomplete="off"></label>
+        </div>
+        <div class="acciones">
+          <button id="btnEmpezar" type="button" class="primario" data-foco>¡A volar!</button>
+          <button id="btnVolverNombres" type="button" data-atras>Volver</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="despedida" class="pantalla" aria-label="Despedida" hidden>
+      <div class="tarjeta"><h2>¡Hasta pronto!</h2><p>Gracias por cuidar a los cóndores.</p><button id="btnRegresar" type="button" class="primario" data-foco>Volver al inicio</button></div>
+    </section>
+
+    <section id="mapa" class="pantalla" aria-label="Mapa de Ecuador" hidden>
+      <div class="mapa-cuerpo">
+        <div class="mapa-zona"><div id="mapaLienzo"></div></div>
+        <aside class="mapa-info panel" aria-live="polite">
+          <div class="info-izq">
+            <p class="etq" id="mapaProvincia"></p>
+            <h2 id="mapaNombre"></h2>
+            <p id="mapaTexto"></p>
+          </div>
+          <div class="info-der">
+            <ul id="mapaPeligros" class="peligros"></ul>
+            <div id="mapaRecord"></div>
+            <p id="mapaTotal" class="mapa-total"></p>
+            <button id="btnMapaAtras" type="button" data-atras>Menú</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="derrota" class="pantalla" aria-labelledby="tDerrota" hidden>
+      <div class="tarjeta">
+        <h2 id="tDerrota">El cóndor necesita descansar</h2>
+        <p id="derrotaTexto"></p>
+        <div class="menu-pausa">
+          <button id="btnReintentar" type="button" class="primario" data-foco>Reintentar</button>
+          <button id="btnDerrotaMapa" type="button">Ver el mapa</button>
+          <button id="btnTerminar" type="button">Terminar partida</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="novela" class="pantalla" aria-label="Historia: El nido de Kuntur" hidden>
+      <canvas id="novelaLienzo" aria-hidden="true"></canvas>
+      <button id="btnSaltarNovela" type="button" class="vn-saltar" data-atras>Saltar</button>
+      <div id="vnOpciones" class="vn-opciones" role="group" aria-label="Elige una respuesta" hidden></div>
+      <div id="vnMoraleja" class="vn-moraleja panel" hidden>
+        <h2>Moraleja</h2>
+        <p id="vnMoralejaTexto"></p>
+        <button id="btnVnFin" type="button" class="primario" data-foco>Continuar</button>
+      </div>
+      <button id="vnCaja" type="button" class="vn-caja panel" data-foco>
+        <span id="vnNombre" class="vn-nombre"></span>
+        <span id="vnTexto" class="vn-texto"></span>
+        <i id="vnFlecha" class="vn-flecha" hidden></i>
+      </button>
+    </section>
+
+    <section id="nivelIntro" class="pantalla" aria-labelledby="tNivel" hidden>
+      <div class="tarjeta">
+        <p class="etq" id="nivelNumero"></p>
+        <h2 id="tNivel"></h2>
+        <p id="nivelConsejo"></p>
+        <button id="btnVolar" type="button" class="primario">Volar</button>
+      </div>
+    </section>
+
+    <section id="pausa" class="pantalla" aria-labelledby="tPausa" hidden>
+      <div class="tarjeta">
+        <p class="etq">Partida en curso</p><h2 id="tPausa">Pausa</h2>
+        <p id="turnoPausa" class="turno-pausa"></p>
+        <div class="menu-pausa">
+          <button id="btnReanudar" type="button" class="primario">Continuar jugando</button>
+          <button id="btnPuntajesPausa" type="button">Ver puntajes</button>
+          <button id="btnLogrosPausa" type="button">Ver logros</button>
+          <button id="btnAjustes" type="button">Ajustes</button>
+          <button id="btnEncicloPausa" type="button">Enciclopedia</button>
+          <button id="btnMenuPausa" type="button">Salir al menú</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="pregunta" class="pantalla" aria-labelledby="pregTexto" hidden>
+      <div class="tarjeta">
+        <p class="etq">¡Llegaste al nido! Una pregunta</p>
+        <h2 id="pregTexto"></h2>
+        <div id="opciones" class="opciones"></div>
+        <p id="explicacion" hidden></p>
+        <button id="btnSigue" type="button" class="primario" hidden>Continuar</button>
+      </div>
+    </section>
+
+    <section id="fin" class="pantalla" aria-labelledby="finTitulo" hidden>
+      <div class="tarjeta">
+        <h2 id="finTitulo"></h2>
+        <p id="finSubtitulo"></p>
+        <p>Puntos: <strong id="finPuntos">0</strong> · Estrellas: <strong id="finEstrellas">0</strong> · Datos: <strong id="finDatos">0</strong></p>
+        <p id="finMensaje"></p>
+        <ol id="listaPuntajes" class="puntajes"></ol>
+        <button id="btnReiniciar" type="button" class="primario">Jugar otra partida</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="enciclopedia" aria-labelledby="tEnc">
+    <h2 id="tEnc">Enciclopedia del cóndor</h2>
+    <ul id="listaEnc" class="enciclo"></ul>
+    <form method="dialog"><button class="primario">Cerrar</button></form>
+  </dialog>
+
+  <dialog id="panelPuntajes" aria-labelledby="tPuntajes">
+    <h2 id="tPuntajes">Mejores puntajes</h2><ol id="puntajesGlobales" class="puntajes"></ol>
+    <form method="dialog"><button class="primario">Volver</button></form>
+  </dialog>
+  <dialog id="panelLogros" aria-labelledby="tLogros">
+    <h2 id="tLogros">Logros de la partida</h2><ul id="listaLogros" class="logros"></ul>
+    <form method="dialog"><button class="primario">Volver</button></form>
+  </dialog>
+  <dialog id="panelAjustes" aria-labelledby="tAjustes">
+    <h2 id="tAjustes">Ajustes</h2>
+    <label class="ajuste"><input id="ajusteContraste" type="checkbox"> Alto contraste</label>
+    <label class="ajuste"><input id="ajusteTexto" type="checkbox"> Texto grande</label>
+    <div class="ajuste-seccion">
+      <h3 class="ajuste-subtitulo">Sonido</h3>
+      <label class="ajuste-rango">
+        <span>Volumen general: <strong id="valVolMaster">80%</strong></span>
+        <input id="ajusteVolMaster" type="range" min="0" max="100" value="80">
+      </label>
+      <label class="ajuste-rango">
+        <span>Sonido ambiental y viento: <strong id="valVolAmbiente">70%</strong></span>
+        <input id="ajusteVolAmbiente" type="range" min="0" max="100" value="70">
+      </label>
+      <label class="ajuste-rango">
+        <span>Efectos y aves (SFX): <strong id="valVolSfx">80%</strong></span>
+        <input id="ajusteVolSfx" type="range" min="0" max="100" value="80">
+      </label>
+      <label class="ajuste"><input id="ajusteMute" type="checkbox"> Silenciar todo el sonido</label>
+    </div>
+    <div class="ajuste-botones">
+      <button id="btnPantallaCompleta" type="button">Pantalla completa</button>
+      <button id="btnArduino" type="button">Conectar Arduino</button>
+    </div>
+    <p id="estadoArduino" class="estado-arduino" role="status">Arduino sin conectar</p>
+    <p>Las preferencias se guardan en este dispositivo.</p>
+    <form method="dialog"><button class="primario">Listo</button></form>
+  </dialog>
+
+  <script defer src="javascript/bundle.js"></script>
+</body>
+</html>

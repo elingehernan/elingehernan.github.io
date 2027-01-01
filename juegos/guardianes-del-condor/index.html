@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#163632">
+  <title>Guardianes del Cóndor</title>
+  <link rel="icon" type="image/webp" href="img/adulto-macho.webp">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/vuelo.css">
+  <link rel="stylesheet" href="css/aventura-ampliada.css">
+  <link rel="stylesheet" href="css/pantalla.css">
+</head>
+<body>
+<svg class="biblioteca-iconos" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="ic-inicio" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v12h5v-6h4v6h5V9"/></symbol>
+  <symbol id="ic-sonido" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></symbol>
+  <symbol id="ic-silencio" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l5 6m0-6-5 6"/></symbol>
+  <symbol id="ic-ayuda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9a2.7 2.7 0 0 1 5.3.6c0 1.7-2.7 2-2.7 3.9m0 2.7v.2"/></symbol>
+  <symbol id="ic-ajustes" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><path class="icono-fondo" d="M8 4v4m8 2v4m-6 2v4" stroke-width="3.5"/></symbol>
+  <symbol id="ic-volar" viewBox="0 0 24 24"><path d="M12 10C9.6 6.7 5.8 5 2.4 5.2c.8 5 4.4 8 8.1 9L12 19l1.5-4.8c3.7-1 7.3-4 8.1-9C18.2 5 14.4 6.7 12 10Z"/></symbol>
+  <symbol id="ic-candado" viewBox="0 0 24 24"><rect x="5.5" y="11" width="13" height="10" rx="2"/><path d="M8 11V8a4 4 0 1 1 8 0v3m-4 4v2"/></symbol>
+  <symbol id="ic-listo" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+  <symbol id="ic-jugar" viewBox="0 0 24 24"><path d="M8 5.5 18.5 12 8 18.5z" fill="currentColor" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-montana" viewBox="0 0 24 24"><path d="m2 19 8-13 4 6 2-3 6 10H2Z"/><path d="m7.5 10 2.5 2 2.4-2.1"/></symbol>
+  <symbol id="ic-huevo" viewBox="0 0 24 24"><path d="M19 15.1a7 7 0 0 1-14 0C5 10 9 3 12 3s7 7 7 12.1Z"/></symbol>
+  <symbol id="ic-pluma" viewBox="0 0 24 24"><path d="M5 18C1 11.8 11 4.1 20 4c-.1 8-6 15.1-13 14m-4 3 12-12m-6 6h5m-2-3v-3"/></symbol>
+  <symbol id="ic-pareja" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1.6a5.9 5.9 0 0 1 12 0V20m1-14a3 3 0 0 1 0 6m2 2a5 5 0 0 1 3 4.6V20"/></symbol>
+  <symbol id="ic-flecha" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="ic-volver" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></symbol>
+  <symbol id="ic-cerrar" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="ic-pausa" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" stroke-width="3"/></symbol>
+  <symbol id="ic-camara" viewBox="0 0 24 24"><path d="M4 7h4l2-2h4l2 2h4v12H4Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="ic-rutas" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18m-9-9-3 3m3-3 3 3M3 12l3-3m-3 3 3 3m6 6-3-3m3 3 3-3m6-6-3-3m3 3-3 3"/></symbol>
+  <symbol id="ic-hoja" viewBox="0 0 24 24"><path d="M5 19C1 6 13 3 21 3c0 9-6 17-16 16Zm0 0L16 8"/></symbol>
+  <symbol id="ic-libro" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v14"/></symbol>
+  <symbol id="ic-trofeo" viewBox="0 0 24 24"><path d="M7 4h10v7a5 5 0 0 1-10 0V4Zm0 2H3v3a4 4 0 0 0 4 4m10-7h4v3a4 4 0 0 1-4 4m-5 3v5m-4 0h8"/></symbol>
+
+  <defs>
+    <linearGradient id="medalla-metal" x2=".85" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#f8e6a0"/><stop offset=".47" stop-color="#ba813f"/><stop offset="1" stop-color="#f4cf72"/>
+    </linearGradient>
+  </defs>
+  <symbol id="medalla-base" viewBox="0 0 64 64">
+    <path d="M17 41l-4 19 11-4 7 5 3-17m13-3 4 19-11-4-7 5-3-17" fill="#8a4436" stroke="#d5a45e" stroke-width="1.2"/>
+    <path d="M32 3l7 4 8 1 4 7 7 5v9l2 8-5 6-4 8-9 1-10 5-8-5-8-1-4-7-7-7 2-9v-8l7-5 4-7 7-1z" fill="url(#medalla-metal)" stroke="#806036" stroke-width="1.3"/>
+    <circle cx="32" cy="30" r="22" fill="#244a43" stroke="#ffecad" stroke-width="1.45"/>
+    <path d="M14 29a18 18 0 0 1 17-17m19 17a18 18 0 0 1-14 17" fill="none" stroke="#f5e3a776" stroke-width=".8"/>
+    <path d="m17 38 1 2-1 2-1-2zm30 1 1 2-1 2-1-2z" fill="#f6d483"/>
+  </symbol>
+  <symbol id="medalla-vuelo" viewBox="0 0 64 64">
+    <path d="M33 28c5-8 13-11 17-10l-3 5 3-1-4 5 2-1c-4 6-7 8-12 9l-3 6-4-5c-6-1-11-4-15-10l3 1-4-6 4 2-2-5c5 0 13 3 16 10z" fill="#f4db9f"/>
+    <path d="M21 25c4 2 7 4 9 7m13-8c-4 3-7 5-8 8" stroke="#9c7545" fill="none"/>
+    <path d="M32 20l1-3 1 3 3 1-3 1-1 3-1-3-3-1z" fill="#fbeba9"/>
+  </symbol>
+  <symbol id="medalla-termica" viewBox="0 0 64 64">
+    <path d="M17 43c1-9 27-5 26-15-.5-8-19-4-17-11 1-3 5-4 9-5" fill="none" stroke="#e6bd6f" stroke-width="2.3" stroke-linecap="round"/>
+    <path d="M24 44c2-6 24-4 23-12m-27 2c-5-4 1-8 8-9" fill="none" stroke="#f3e0a4" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="m32 15 5-4-6-1m10 11 3-4 1 5m-25-1 1-3 1 3 3 1-3 1-1 3-1-3-3-1z" fill="#fae1a2"/>
+  </symbol>
+  <symbol id="medalla-paramo" viewBox="0 0 64 64">
+    <path d="M15 41c7-2 5-12 12-18 4-4 10-4 14-1l3 6 5 4-1 4-8-1-6 6z" fill="#dfb37d"/>
+    <path d="M30 40c-1-6 7-11 12-12m-15 11c-1-4 2-7 5-11m-8 11 1-5" fill="none" stroke="#a37c55" stroke-width="1.6"/>
+    <path d="M18 40c2-9 3-9 7-14-2 5-1 11-2 15m18-24c-1-3 4-5 7-6-1 5-3 8-7 6z" fill="#a9ba77"/>
+    <path d="M43 27h1.6" stroke="#6c5140" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="medalla-tormenta" viewBox="0 0 64 64">
+    <path d="M17 28c-3-5 2-10 8-9 3-8 14-7 17-1 6-1 10 4 8 9-1 3-5 4-9 4H25c-3 0-6-1-8-3z" fill="#a8c5cb"/>
+    <path d="m32 25-7 11h7l-3 12 13-16h-8l4-7z" fill="#ffe094" stroke="#ebbc61" stroke-width=".6"/>
+    <path d="m20 35-2 4m27-4-2 5" stroke="#b7dce5" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="medalla-refugio" viewBox="0 0 64 64">
+    <path d="M12 41l11-17 7 6 8-12 14 23h-9l-4-7-4 4-6-4-5 7z" fill="#a5b48a"/>
+    <path d="m28 36 5-5 4 2 4 8H26z" fill="#192e2d"/>
+    <path d="M35 19c2-5 8-7 12-7-1 4-5 8-9 8l-4 3z" fill="#f5da93"/>
+    <path d="M17 42h30" stroke="#f8d57f" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="medalla-rutas" viewBox="0 0 64 64">
+    <path d="M19 17l8 2 9-4 10 2-2 24-9-2-8 4-10-2z" fill="#d9c389"/>
+    <path d="m27 19 1 24m8-28-1 24" stroke="#826d47" fill="none"/>
+    <path d="M22 36c0-4 4-5 8-5s7-5 10-9" stroke="#486d5b" stroke-width="2" fill="none" stroke-dasharray="3 2"/>
+    <path d="m41 18 4 3-3 4-4-3z" fill="#a3573e"/>
+  </symbol>
+  <symbol id="medalla-libro" viewBox="0 0 64 64">
+    <path d="M15 22c8-2 13 0 17 4 5-4 10-6 17-4v17c-7-1-11 0-17 5-5-4-11-6-17-5z" fill="#ead8a1" stroke="#c59b56" stroke-width="1.3"/>
+    <path d="M32 26v17m-13-15c3 0 6 1 9 3m-9 2c3 0 6 1 9 3m18-8c-3 0-6 1-9 3m9 2c-3 0-6 1-9 3" stroke="#95794e" fill="none"/>
+    <path d="M30 20c2-6 7-7 12-7-2 4-5 7-10 8l-4 4z" fill="#a9bf87"/>
+  </symbol>
+  <symbol id="medalla-nido" viewBox="0 0 64 64">
+    <path d="M23 34c-3-5 3-17 8-17s11 10 11 16c0 5-5 8-10 8-4 0-8-2-9-7z" fill="#f7e4b4" stroke="#cfa972"/>
+    <path d="m17 32 6 3 5 2 7-1 6-2 7-1c-3 7-7 11-16 12-8 0-13-4-15-13z" fill="#b3874f"/>
+    <path d="m15 34 14 6 13-4 8-5m-31 9 9 2 17-5m-21 7 17-3" stroke="#f3cb82" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <path d="m44 20 1-3 1 3 3 1-3 1-1 3-1-3-3-1z" fill="#ffe28c"/>
+  </symbol>
+</svg>
+
+<div id="inicio">
+  <a class="salto" href="#mapa">Ir al mapa</a>
+  <header class="portada">
+    <div class="portada-interior">
+      <nav class="navegacion" aria-label="Navegación principal">
+        <button type="button" id="ir-inicio" aria-current="page"><svg class="icono" aria-hidden="true"><use href="#ic-inicio"/></svg>Inicio</button>
+        <button type="button" id="sonido" aria-pressed="true"><svg class="icono" aria-hidden="true"><use href="#ic-sonido"/></svg>Sonido</button>
+        <button type="button" id="ayuda"><svg class="icono" aria-hidden="true"><use href="#ic-ayuda"/></svg>Ayuda</button>
+        <button type="button" id="ajustes"><svg class="icono" aria-hidden="true"><use href="#ic-ajustes"/></svg>Ajustes</button>
+      </nav>
+      <div class="marca">
+        <h1>Guardianes <span>del Cóndor</span></h1>
+        <p>Aventura por los páramos del Ecuador</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="aventura">
+    <section id="mapa" class="mapa" aria-labelledby="titulo-mapa" tabindex="-1">
+      <div class="mapa-cabecera">
+        <h2 id="titulo-mapa"><svg class="icono" aria-hidden="true"><use href="#ic-montana"/></svg>Mapa de la aventura</h2>
+        <p id="vuelos-completados"></p>
+      </div>
+      <div class="tablero">
+        <svg class="relieve" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <path id="ecuador-continental" d="M896 157 914 224 874 282 734 374 580 409 501 486 477 546 404 582 350 537 299 528 245 535 242 502 279 481 263 445 332 379 304 340 255 381 178 342 204 317 182 237 227 224 251 169 300 112 291 76 361 57 449 22 578 72 602 71 633 109 742 121 778 107 841 136Z"/>
+            <clipPath id="contorno-ecuador"><use href="#ecuador-continental"/></clipPath>
+            <pattern id="ondas" width="78" height="54" patternUnits="userSpaceOnUse">
+              <path d="M6 13q7-4 14 0t14 0m15 24q7-4 14 0t14 0" fill="none" stroke="#c3d7c3" stroke-width="1.3" opacity=".18"/>
+            </pattern>
+          </defs>
+          <rect width="1000" height="600" fill="url(#ondas)"/>
+          <use href="#ecuador-continental" class="borde-ecuador"/>
+          <image href="img/relieve.webp" x="155" y="15" width="810" height="585" preserveAspectRatio="none" clip-path="url(#contorno-ecuador)"/>
+          <use href="#ecuador-continental" class="filo-ecuador"/>
+        </svg>
+        <div class="brujula" aria-hidden="true">
+          <span>N</span>
+          <svg viewBox="0 0 72 72">
+            <circle cx="36" cy="36" r="23" fill="none" stroke="currentColor" stroke-dasharray="2 4"/>
+            <path d="m36 4 6 26 26 6-26 6-6 26-6-26-26-6 26-6Z" fill="#244b46" stroke="currentColor"/>
+            <path d="M36 4v32L4 36l26-6Zm0 32 32 0-26 6-6 26Z" fill="currentColor"/>
+            <circle cx="36" cy="36" r="2.5" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="rotulo-mapa" aria-hidden="true"><strong>Ecuador</strong><span>Océano Pacífico</span></div>
+        <svg id="rutas" class="rutas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div id="nodos" class="nodos" role="group" aria-label="Destinos del mapa"></div>
+      </div>
+      <ul class="leyenda" aria-label="Estados de los destinos">
+        <li class="disponible"><svg class="icono" aria-hidden="true"><use href="#ic-volar"/></svg>Disponible</li>
+        <li class="bloqueado"><svg class="icono" aria-hidden="true"><use href="#ic-candado"/></svg>Bloqueado</li>
+        <li class="completado"><svg class="icono" aria-hidden="true"><use href="#ic-listo"/></svg>Completado</li>
+      </ul>
+      <div class="mision">
+        <div class="mision-icono" aria-hidden="true"><svg class="icono"><use id="mision-icono" href="#ic-montana"/></svg></div>
+        <div id="mision-detalle" class="mision-detalle" aria-live="polite">
+          <p class="mision-etapa" id="mision-etapa"></p>
+          <h3 id="mision-nombre"></h3>
+          <p id="mision-texto"></p>
+          <p id="mision-estrellas" hidden></p>
+          <p id="mision-condicion" hidden></p>
+        </div>
+        <button type="button" class="boton-jugar" id="jugar"><svg class="icono" aria-hidden="true"><use href="#ic-jugar"/></svg>Jugar</button>
+      </div>
+    </section>
+
+    <section class="pergamino personaje" aria-labelledby="titulo-personaje">
+      <h2 class="titulo-panel" id="titulo-personaje"><svg class="icono" aria-hidden="true"><use href="#ic-pluma"/></svg>Elige tu cóndor</h2>
+      <fieldset class="eleccion-condor">
+        <legend class="solo-lector">Personaje</legend>
+        <label class="carta-condor">
+          <input class="solo-lector" type="radio" name="condor" value="macho" checked>
+          <span class="retrato retrato-macho">
+            <img src="img/adulto-macho.webp" alt="" width="319" height="360">
+            <span class="seleccion"><svg class="icono" aria-hidden="true"><use href="#ic-listo"/></svg></span>
+          </span>
+          <span class="nombre-condor">Macho <span aria-hidden="true">♂</span></span>
+        </label>
+        <label class="carta-condor">
+          <input class="solo-lector" type="radio" name="condor" value="hembra">
+          <span class="retrato retrato-hembra">
+            <img src="img/adulto-hembra.webp" alt="" width="319" height="360">
+            <span class="seleccion"><svg class="icono" aria-hidden="true"><use href="#ic-listo"/></svg></span>
+          </span>
+          <span class="nombre-condor">Hembra <span aria-hidden="true">♀</span></span>
+        </label>
+      </fieldset>
+      <p id="descripcion-condor" class="descripcion-condor" aria-live="polite"></p>
+    </section>
+
+    <aside class="paneles-laterales" aria-label="Crecimiento y modo de juego">
+      <section class="pergamino crecimiento" aria-labelledby="titulo-crecimiento">
+        <h2 class="titulo-panel" id="titulo-crecimiento"><svg class="icono" aria-hidden="true"><use href="#ic-pluma"/></svg>Crecimiento del cóndor</h2>
+        <ol id="etapas" class="etapas" aria-label="Etapas de la aventura"></ol>
+      </section>
+      <section class="pergamino modo" aria-labelledby="titulo-modo">
+        <h2 class="titulo-panel" id="titulo-modo"><svg class="icono" aria-hidden="true"><use href="#ic-pareja"/></svg>Modo 2 jugadores</h2>
+        <div class="pareja-condores" aria-hidden="true">
+          <img src="img/adulto-macho.webp" alt="" width="319" height="360">
+          <span>&amp;</span>
+          <img src="img/adulto-hembra.webp" alt="" width="319" height="360">
+        </div>
+        <fieldset class="modos">
+          <legend class="solo-lector">Modo de juego</legend>
+          <label><input class="solo-lector" type="radio" name="modo" value="1" checked><span>Individual</span></label>
+          <label><input class="solo-lector" type="radio" name="modo" value="2"><span>Cooperativo</span></label>
+        </fieldset>
+        <p>Vuelen juntos y compartan la misión. Cada jugador tiene sus propios controles.</p>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="pie-aventura">
+    <span><i>Vultur gryphus</i> · Proyecto Aplicaciones Web · FABLAB</span>
+    <div>
+      <button type="button" id="abrir-ficha"><svg class="icono" aria-hidden="true"><use href="#ic-libro"/></svg>Enciclopedia</button>
+      <button type="button" id="abrir-puntajes"><svg class="icono" aria-hidden="true"><use href="#ic-trofeo"/></svg>Puntajes</button>
+      <button type="button" id="ver-ultimo-vuelo" hidden>Último vuelo</button>
+    </div>
+  </footer>
+</div>
+
+<main class="app" id="vuelo" hidden>
+  <header class="barra-escena">
+    <button type="button" id="vuelo-mapa"><svg class="icono" aria-hidden="true"><use href="#ic-volver"/></svg>Mapa</button>
+    <button type="button" id="camara-vuelo" aria-keyshortcuts="V C" aria-pressed="false" aria-label="Cambiar vista" disabled>
+      <svg class="icono" aria-hidden="true"><use href="#ic-camara"/></svg><span>3.ª persona</span>
+    </button>
+    <button type="button" id="pausa-vuelo" aria-keyshortcuts="Escape P" disabled><svg class="icono" aria-hidden="true"><use href="#ic-pausa"/></svg>Pausa</button>
+  </header>
+  <div class="hud" aria-label="Estado del vuelo">
+    <section class="jugador" id="hud-j1">
+      <span class="nombre" id="hud-j1-nombre">Cóndor 1</span>
+      <span class="plumas" id="hud-j1-vidas" aria-label="Vidas">♥♥♥</span>
+      <div class="energia">Energía <div class="barra" id="hud-j1-barra" role="meter" aria-label="Energía del jugador 1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div></div></div></div>
+      <div class="vista-estado" id="hud-j1-vista" hidden></div>
+    </section>
+    <div class="hud-centro">
+      <div class="nivel-nombre" id="hud-nivel"></div>
+      <div class="progreso" role="progressbar" id="hud-distancia" aria-label="Trayecto hasta el refugio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="hud-progreso"></div></div>
+      <div class="hud-datos">
+        <span>Puntos <b id="hud-puntos">0</b></span>
+        <span>Altitud <b id="hud-altitud">0</b> m</span>
+        <span id="hud-limpio-grupo" hidden>Páramo limpio <b id="hud-limpio">0</b>%</span>
+        <span>Datos <b id="hud-datos">0</b>/<span id="hud-datos-total">0</span></span>
+      </div>
+    </div>
+    <section class="jugador derecha" id="hud-j2" hidden>
+      <span class="nombre" id="hud-j2-nombre">Cóndor 2</span>
+      <span class="plumas" id="hud-j2-vidas" aria-label="Vidas">♥♥♥</span>
+      <div class="energia">Energía <div class="barra" id="hud-j2-barra" role="meter" aria-label="Energía del jugador 2" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div></div></div></div>
+      <div class="vista-estado" id="hud-j2-vista" hidden></div>
+    </section>
+  </div>
+
+  <div class="mision-hud" id="mision-hud" hidden>
+    <span id="hud-fase"></span><span id="hud-etapa-progreso"></span>
+  </div>
+  <p class="objetivo-vuelo" id="hud-objetivo" role="status" hidden></p>
+  <section class="escenario" id="escenario" aria-label="Escenario de vuelo">
+    <canvas id="lienzo" width="960" height="540" tabindex="-1" aria-label="Vuelo sobre el páramo"></canvas>
+    <div class="peligro-cazador" id="peligro-cazador" role="status" hidden></div>
+    <div class="aviso-logro" id="aviso-logro" role="status" hidden></div>
+    <div class="aviso oculto" id="aviso" role="status"></div>
+    <div class="rotulo-llegada" id="rotulo-llegada" role="status" hidden></div>
+    <div class="capa" id="capa" hidden></div>
+  </section>
+
+  <div class="tactil" id="tactil" aria-label="Controles táctiles" hidden></div>
+  <footer class="pie-vuelo">
+    <span>Pausa <kbd>P</kbd></span>
+    <button type="button" id="pantalla-completa" hidden>Pantalla completa</button>
+    <button type="button" id="ajustes-vuelo"><svg class="icono" aria-hidden="true"><use href="#ic-ajustes"/></svg>Ajustes</button>
+    <button type="button" id="sonido-vuelo" aria-keyshortcuts="M" aria-pressed="true"><svg class="icono" aria-hidden="true"><use href="#ic-sonido"/></svg>Sonido</button>
+  </footer>
+</main>
+
+<main class="app final-nido" id="nido" hidden>
+  <header class="barra-escena">
+    <button type="button" id="nido-mapa"><svg class="icono" aria-hidden="true"><use href="#ic-volver"/></svg>Volver al mapa</button>
+    <span>Guardianes del Cóndor</span>
+  </header>
+  <div class="escena-nido" id="escena-nido" data-fase="huevo" role="img" aria-label="Dos cóndores adultos acompañan un huevo sobre un risco andino.">
+    <img class="padre-nido" id="adulto-nido" src="img/adulto-macho.webp" alt="">
+    <img class="pareja-nido" id="pareja-nido" src="img/adulto-hembra.webp" alt="">
+    <div class="puesta">
+      <div class="cama-nido"></div>
+      <img class="polluelo" src="img/polluelo.webp" alt="" width="256" height="293">
+      <svg class="cascaron" viewBox="0 0 90 110" aria-hidden="true">
+        <defs>
+          <linearGradient id="tono-huevo" gradientUnits="userSpaceOnUse" x1="12" y1="15" x2="84" y2="105">
+            <stop stop-color="#fff9e6"/><stop offset="1" stop-color="#bb9d72"/>
+          </linearGradient>
+        </defs>
+        <path class="cascaron-abajo" d="M10 61 26 56 34 67 48 58 55 68 75 58 81 64C90 105 60 108 45 108 22 108 2 96 10 61Z"/>
+        <path class="cascaron-arriba" d="M10 61C15 37 28 9 45 9c16 0 31 24 36 55l-6-6-20 10-7-10-14 9-8-11Z"/>
+        <path class="grieta" d="m10 61 16-5 8 11 14-9 7 10 20-10 6 6"/>
+      </svg>
+    </div>
+  </div>
+  <article class="pergamino relato-nido">
+    <p class="momento" id="momento-nido"></p>
+    <h1 id="titulo-nido" tabindex="-1"></h1>
+    <p id="texto-nido" aria-live="polite"></p>
+    <div id="dato-nido" hidden></div>
+    <div id="logro-nido" role="status" hidden></div>
+    <div class="botones" id="nido-auto-control" hidden><span>5/5 · Una nueva vida</span><button type="button" id="nido-saltar">Saltar</button></div>
+    <div class="botones">
+      <button type="button" class="principal" id="avanzar-nido"></button>
+      <button type="button" class="principal" id="seguir-explorando" hidden>Seguir explorando <svg class="icono" aria-hidden="true"><use href="#ic-flecha"/></svg></button>
+    </div>
+  </article>
+</main>
+
+<dialog id="dialogo" aria-labelledby="titulo-dialogo">
+  <button type="button" class="cerrar-dialogo" id="cerrar-dialogo" aria-label="Cerrar"><svg class="icono" aria-hidden="true"><use href="#ic-cerrar"/></svg></button>
+  <div id="dialogo-contenido"></div>
+</dialog>
+<p class="solo-lector" id="anuncio" role="status"></p>
+
+<script src="js/datos.js"></script>
+<script src="js/locuciones.js"></script>
+<script src="js/misiones-datos.js"></script>
+<script src="js/progreso.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/arte.js"></script>
+<script src="js/camara.js"></script>
+<script src="js/logros.js"></script>
+<script src="js/cazador.js"></script>
+<script src="js/misiones.js"></script>
+<script src="js/narrador.js"></script>
+<script src="js/juego.js"></script>
+<script src="js/aventura.js"></script>
+</body>
+</html>

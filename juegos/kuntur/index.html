@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Juego educativo: vuela como un cóndor andino, planea en térmicas, limpia el páramo y llega al nido.">
+  <meta name="theme-color" content="#14212b">
+  <title>Kuntur · Alas del Ande</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@400;700;800&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div class="app">
+    <main class="escenario">
+      <div class="marco" id="marco">
+        <canvas id="lienzo" aria-label="Juego: vuela como un cóndor andino sobre el páramo"></canvas>
+
+        <!-- ================= HUD ================= -->
+        <header class="hud" id="hud" hidden aria-label="Estado del juego">
+          <section class="hud-jugador" id="hud-j1" aria-label="Jugador 1">
+            <div class="hud-fila">
+              <span class="hud-nombre" id="hud-j1-nombre">Cóndor</span>
+              <span class="hud-vidas" id="hud-j1-vidas" aria-label="Vidas"></span>
+            </div>
+            <div class="barra" role="meter" aria-label="Energía" aria-valuemin="0" aria-valuemax="100" id="hud-j1-energia"><span></span></div>
+            <div class="hud-fila hud-peque">
+              <span id="hud-j1-vista">👁 Vista lista</span>
+              <span id="hud-j1-buche" hidden></span>
+            </div>
+          </section>
+
+          <section class="hud-centro" aria-label="Nivel y progreso">
+            <div class="hud-nivel" id="hud-nivel">Nivel 1</div>
+            <div class="progreso" aria-label="Distancia al nido">
+              <span id="hud-progreso"></span>
+              <i class="progreso-nido" aria-hidden="true">🪺</i>
+            </div>
+            <div class="hud-datos">
+              <span title="Puntos">★ <b id="hud-puntos">0</b></span>
+              <span title="Altitud">⛰ <b id="hud-altitud">0</b> m</span>
+              <span title="Recorrido">↦ <b id="hud-km">0</b> km</span>
+              <span title="Páramo limpio">🌿 <b id="hud-limpio">0</b>%</span>
+              <span title="Datos descubiertos">📖 <b id="hud-datos">0</b>/<span id="hud-datos-total">0</span></span>
+            </div>
+          </section>
+
+          <section class="hud-jugador derecha" id="hud-j2" hidden aria-label="Jugador 2">
+            <div class="hud-fila">
+              <span class="hud-nombre" id="hud-j2-nombre">Cóndor 2</span>
+              <span class="hud-vidas" id="hud-j2-vidas" aria-label="Vidas"></span>
+            </div>
+            <div class="barra" role="meter" aria-label="Energía" aria-valuemin="0" aria-valuemax="100" id="hud-j2-energia"><span></span></div>
+            <div class="hud-fila hud-peque">
+              <span id="hud-j2-vista">👁 Vista lista</span>
+              <span id="hud-j2-buche" hidden></span>
+            </div>
+          </section>
+          <button class="boton-icono boton-pausa" id="boton-pausa" type="button" aria-label="Pausa">❚❚</button>
+        </header>
+
+        <!-- Tarjetas de "¿Sabías que…?" -->
+        <div class="avisos" id="avisos" role="status" aria-live="polite"></div>
+
+        <!-- Botón para avanzar desde la escena final de créditos -->
+        <button class="boton primario" id="boton-saltar-final" type="button" hidden style="position:absolute; right:18px; bottom:18px; z-index:20;">Continuar →</button>
+
+        <!-- Controles táctiles -->
+        <div class="tactil" id="tactil" hidden aria-label="Controles táctiles">
+          <div class="tactil-grupo">
+            <button type="button" data-accion="izq" aria-label="Frenar">◀</button>
+            <button type="button" data-accion="der" aria-label="Avanzar">▶</button>
+          </div>
+          <div class="tactil-grupo">
+            <button type="button" data-accion="correr" aria-label="Correr">🏃</button>
+            <button type="button" data-accion="vista" class="t-vista" aria-label="Vista de cóndor">👁</button>
+            <button type="button" data-accion="picada" aria-label="Picada">▼</button>
+            <button type="button" data-accion="aletear" class="t-aletear" aria-label="Aletear">▲</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="pie">
+      <span>Pausa <kbd>Esc</kbd>/<kbd>P</kbd> · Sonido <kbd>M</kbd> · Pantalla completa <kbd>F</kbd></span>
+      <span>Kuntur · Alas del Ande · Proyecto Aplicaciones Web</span>
+    </footer>
+  </div>
+
+  <!-- ================= PANTALLAS ================= -->
+
+  <!-- Menú principal -->
+  <section class="pantalla menu" id="pantalla-menu" aria-labelledby="titulo-juego">
+    <div class="menu-contenido">
+      <p class="sobretitulo">Vultur gryphus · Ave nacional del Ecuador</p>
+      <h1 id="titulo-juego" class="titulo">Kuntur<span>Alas del Ande</span></h1>
+      <p class="lema">Planea en las térmicas, limpia el páramo, esquiva las amenazas reales y lleva alimento a tu nido.</p>
+      <nav class="menu-botones" aria-label="Menú principal">
+        <button class="boton primario" type="button" data-ir="seleccion" data-modo="1">▶ Jugar</button>
+        <button class="boton" type="button" data-ir="seleccion" data-modo="2">👥 2 jugadores</button>
+        <button class="boton" type="button" data-ir="instrucciones">Cómo jugar</button>
+        <button class="boton" type="button" data-ir="enciclopedia">📖 Enciclopedia</button>
+        <button class="boton" type="button" data-ir="logros">🏆 Logros</button>
+        <button class="boton" type="button" data-ir="puntajes">Mejores puntajes</button>
+      </nav>
+      <p class="menu-pie"><span id="estado-servidor">Comprobando servidor…</span> · <button class="enlace" type="button" id="boton-sonido-menu">🔊 Sonido: sí</button></p>
+    </div>
+  </section>
+
+  <!-- Selección de cóndor -->
+  <section class="pantalla" id="pantalla-seleccion" hidden aria-labelledby="titulo-seleccion">
+    <div class="panel">
+      <h2 id="titulo-seleccion">Elige tu cóndor</h2>
+      <p class="nota">En el cóndor andino se distingue fácilmente al macho de la hembra.</p>
+      <div class="seleccion" id="seleccion-jugadores"></div>
+      <div class="acciones">
+        <button class="boton" type="button" data-ir="menu">← Volver</button>
+        <button class="boton primario" type="button" id="boton-empezar">¡A volar!</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instrucciones -->
+  <section class="pantalla" id="pantalla-instrucciones" hidden aria-labelledby="titulo-instrucciones">
+    <div class="panel ancho">
+      <h2 id="titulo-instrucciones">Cómo jugar</h2>
+      <div class="rejilla-ayuda">
+        <article class="tarjeta">
+          <h3>🌀 Vuela como un cóndor</h3>
+          <p>Aletear gasta energía (¡y despegar del suelo, el triple!). Planear gasta muy poco. Entra en las <b>térmicas</b> doradas para subir gratis.</p>
+        </article>
+        <article class="tarjeta">
+          <h3>🍖 Come carroña</h3>
+          <p>Baja en <b>picada</b> y aterriza junto a un animal muerto. Quédate quieto un momento para comer: recuperas energía y <b>limpias el páramo</b>.</p>
+        </article>
+        <article class="tarjeta">
+          <h3>👁 Vista de cóndor</h3>
+          <p>Revela la comida que está más adelante y marca la <b>carroña envenenada</b>. Los <b>gallinazos</b> en círculo señalan comida segura.</p>
+        </article>
+        <article class="tarjeta">
+          <h3>⚠ Amenazas reales</h3>
+          <p><b>Veneno</b>, <b>cables eléctricos</b>, <b>tormentas</b> con rayos y <b>cazadores</b>. Cada golpe quita una vida.</p>
+        </article>
+        <article class="tarjeta">
+          <h3>🪺 Llega al nido</h3>
+          <p>Al final de cada nivel está el risco con el nido. En el nivel 3 llena el <b>buche</b> comiendo y lleva alimento al pichón.</p>
+        </article>
+        <article class="tarjeta">
+          <h3>★ Estrellas</h3>
+          <p>1 por llegar al nido, 1 si dejas el páramo ≥ 60 % limpio y 1 si no pierdes vidas. ¡Responde la pregunta para ganar más puntos!</p>
+        </article>
+      </div>
+      <table class="tabla-controles">
+        <caption>Controles</caption>
+        <thead><tr><th scope="col">Acción</th><th scope="col">1 jugador</th><th scope="col">Jugador 1</th><th scope="col">Jugador 2</th><th scope="col">Celular</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Aletear</th><td><kbd>↑</kbd> <kbd>W</kbd> <kbd>Espacio</kbd></td><td><kbd>W</kbd></td><td><kbd>↑</kbd></td><td>▲</td></tr>
+          <tr><th scope="row">Picada</th><td><kbd>↓</kbd> <kbd>S</kbd></td><td><kbd>S</kbd></td><td><kbd>↓</kbd></td><td>▼</td></tr>
+          <tr><th scope="row">Volar atrás / adelante · caminar</th><td><kbd>←</kbd> <kbd>→</kbd> <kbd>A</kbd> <kbd>D</kbd></td><td><kbd>A</kbd> <kbd>D</kbd></td><td><kbd>←</kbd> <kbd>→</kbd></td><td>◀ ▶</td></tr>
+          <tr><th scope="row">Correr (en el suelo, gasta energía)</th><td><kbd>Shift</kbd> <kbd>C</kbd></td><td><kbd>Shift</kbd></td><td><kbd>Shift der.</kbd></td><td>🏃</td></tr>
+          <tr><th scope="row">Vista de cóndor</th><td><kbd>V</kbd> <kbd>E</kbd></td><td><kbd>E</kbd></td><td><kbd>L</kbd></td><td>👁</td></tr>
+          <tr><th scope="row">Pausa / sonido</th><td colspan="3"><kbd>Esc</kbd> o <kbd>P</kbd> · <kbd>M</kbd></td><td>❚❚</td></tr>
+        </tbody>
+      </table>
+      <div class="acciones"><button class="boton primario" type="button" data-volver>← Volver</button></div>
+    </div>
+  </section>
+
+  <!-- Enciclopedia -->
+  <section class="pantalla" id="pantalla-enciclopedia" hidden aria-labelledby="titulo-enciclopedia">
+    <div class="panel ancho panel-enc">
+      <h2 id="titulo-enciclopedia">Enciclopedia del cóndor</h2>
+      <div class="enc-scroll">
+      <div class="ficha">
+        <canvas id="ficha-condor" width="320" height="170" aria-hidden="true"></canvas>
+        <dl class="ficha-datos">
+          <div><dt>Nombre científico</dt><dd><i>Vultur gryphus</i></dd></div>
+          <div><dt>Kichwa</dt><dd>Kuntur</dd></div>
+          <div><dt>Envergadura</dt><dd>2,8 m (hasta 3,3 m)</dd></div>
+          <div><dt>Peso</dt><dd>10 a 15 kg</dd></div>
+          <div><dt>Hábitat</dt><dd>Páramos y riscos andinos</dd></div>
+          <div><dt>En Ecuador</dt><dd>94 a 150 individuos</dd></div>
+        </dl>
+      </div>
+      <p class="nota" id="enciclopedia-resumen"></p>
+      <div class="filtros" id="enciclopedia-filtros" role="group" aria-label="Filtrar por tema"></div>
+      <div id="enciclopedia-imagen"></div>
+      <div class="rejilla-datos" id="enciclopedia-lista"></div>
+      </div>
+      <div class="acciones"><button class="boton primario" type="button" data-volver>← Volver</button></div>
+    </div>
+  </section>
+
+  <!-- Logros -->
+  <section class="pantalla" id="pantalla-logros" hidden aria-labelledby="titulo-logros">
+    <div class="panel ancho">
+      <h2 id="titulo-logros">Logros</h2>
+      <p class="nota" id="logros-resumen"></p>
+      <div class="rejilla-logros" id="logros-lista"></div>
+      <div class="acciones"><button class="boton primario" type="button" data-volver>← Volver</button></div>
+    </div>
+  </section>
+
+  <!-- Puntajes -->
+  <section class="pantalla" id="pantalla-puntajes" hidden aria-labelledby="titulo-puntajes">
+    <div class="panel">
+      <h2 id="titulo-puntajes">Mejores puntajes</h2>
+      <p class="nota" id="puntajes-origen"></p>
+      <ol class="lista-puntajes" id="puntajes-lista"></ol>
+      <div class="acciones"><button class="boton primario" type="button" data-volver>← Volver</button></div>
+    </div>
+  </section>
+
+  <!-- Intro de nivel -->
+  <section class="pantalla" id="pantalla-nivel" hidden aria-labelledby="nivel-titulo">
+    <div class="panel">
+      <p class="sobretitulo" id="nivel-subtitulo">Nivel 1</p>
+      <h2 id="nivel-titulo">Nivel</h2>
+      <p id="nivel-intro"></p>
+      <ul class="etiquetas" id="nivel-nuevo" aria-label="Novedades del nivel"></ul>
+      <p class="meta-nivel" id="nivel-meta"></p>
+      <div class="acciones">
+        <button class="boton primario" type="button" id="boton-iniciar-nivel">¡Despegar!</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pausa -->
+  <section class="pantalla" id="pantalla-pausa" hidden aria-labelledby="titulo-pausa">
+    <div class="panel estrecho">
+      <h2 id="titulo-pausa">Pausa</h2>
+      <p class="nota" id="pausa-dato"></p>
+      <div class="menu-botones">
+        <button class="boton primario" type="button" id="boton-continuar">▶ Continuar</button>
+        <button class="boton" type="button" id="boton-reiniciar">↺ Reiniciar nivel</button>
+        <button class="boton" type="button" data-ir="instrucciones">Cómo jugar</button>
+        <button class="boton" type="button" data-ir="enciclopedia">📖 Enciclopedia</button>
+        <button class="boton" type="button" id="boton-sonido-pausa">🔊 Sonido</button>
+        <button class="boton" type="button" id="boton-salir">Salir al menú</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pregunta -->
+  <section class="pantalla" id="pantalla-pregunta" hidden aria-labelledby="pregunta-texto">
+    <div class="panel">
+      <p class="sobretitulo">Pregunta del nido · +300 puntos</p>
+      <h2 id="pregunta-texto" class="pregunta"></h2>
+      <div class="opciones" id="pregunta-opciones"></div>
+      <div class="explicacion" id="pregunta-explicacion" hidden></div>
+      <div class="acciones"><button class="boton primario" type="button" id="boton-pregunta-seguir" hidden>Continuar →</button></div>
+    </div>
+  </section>
+
+  <!-- Resumen de nivel -->
+  <section class="pantalla" id="pantalla-resumen" hidden aria-labelledby="resumen-titulo">
+    <div class="panel">
+      <p class="sobretitulo">¡Llegaste al nido!</p>
+      <h2 id="resumen-titulo">Nivel completado</h2>
+      <div class="estrellas" id="resumen-estrellas" aria-label="Estrellas"></div>
+      <dl class="estadisticas" id="resumen-estadisticas"></dl>
+      <div class="acciones"><button class="boton primario" type="button" id="boton-siguiente">Siguiente nivel →</button></div>
+    </div>
+  </section>
+
+  <!-- Fin del juego -->
+  <section class="pantalla" id="pantalla-final" hidden aria-labelledby="final-titulo">
+    <div class="panel ancho">
+      <p class="sobretitulo" id="final-sobretitulo">Fin del vuelo</p>
+      <h2 id="final-titulo">Fin del juego</h2>
+      <div class="final-grid">
+        <div>
+          <dl class="estadisticas" id="final-estadisticas"></dl>
+          <form class="formulario" id="form-puntaje" autocomplete="off">
+            <label for="nombre-jugador">Guarda tu puntaje</label>
+            <div class="fila-form">
+              <input id="nombre-jugador" name="nombre" maxlength="20" minlength="2" required placeholder="Tu nombre" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9 .'\-]{2,20}">
+              <button class="boton primario" type="submit">Guardar</button>
+            </div>
+            <p class="nota" id="form-mensaje" role="status"></p>
+          </form>
+        </div>
+        <div class="conservacion">
+          <p class="cifra">94–150</p>
+          <p>cóndores viven hoy en Ecuador (censos 2015 y 2018). Un solo huevo cada dos años: <b>cada cóndor cuenta</b>.</p>
+          <p class="nota">Tú puedes ayudar: no usar cebos envenenados, respetar los páramos y apoyar a quienes protegen al cóndor.</p>
+        </div>
+      </div>
+      <h3>Mejores puntajes</h3>
+      <ol class="lista-puntajes" id="final-puntajes"></ol>
+      <div class="acciones">
+        <button class="boton" type="button" id="boton-final-menu">Menú</button>
+        <button class="boton primario" type="button" id="boton-punto">🚩 Seguir desde el punto de control</button>
+        <button class="boton" type="button" id="boton-jugar-otra">↺ Jugar de nuevo</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/datos.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/dibujo.js"></script>
+  <script src="js/interfaz.js"></script>
+  <script src="js/juego.js"></script>
+</body>
+</html>

@@ -3,7 +3,7 @@
    Para agregar un proyecto: copia un bloque { ... }, pégalo
    arriba de todo y cambia los textos. Lo primero sale primero.
 
-   tipo:   "juego", "aplicacion" o "estudiantes"
+   tipo:   "juego", "animales", "aplicacion" o "estudiantes"
            (puede tener dos: ["juego", "estudiantes"])
    imagen: guárdala en la carpeta img (horizontal, 800 x 500)
    enlace: una carpeta de aquí ("juegos/cacao/") o una web (https://...)
@@ -27,6 +27,141 @@ const PROYECTOS = [
     hechoCon: "Scratch",
     imagen: "img/osito.jpg",
     enlace: "https://scratch.mit.edu/projects/1454293339"
+  },
+  {
+    nombre: "Alas del Páramo",
+    tipo: ["juego", "animales", "estudiantes"],
+    texto: "Vuela como un cóndor andino, solo o con un amigo.",
+    autores: "Estudiantes de Aplicaciones Web, EPN",
+    hechoCon: "HTML y JavaScript. Mejor en computadora",
+    imagen: "img/alas-del-paramo.jpg",
+    enlace: "juegos/alas-del-paramo/"
+  },
+  {
+    nombre: "El Viaje de un Cóndor",
+    tipo: ["juego", "animales", "estudiantes"],
+    texto: "Cruza el Ecuador en pixel art y vive la historia de un cóndor.",
+    autores: "Estudiantes de Aplicaciones Web, EPN",
+    hechoCon: "HTML y JavaScript",
+    imagen: "img/viaje-de-un-condor.jpg",
+    enlace: "juegos/viaje-de-un-condor/"
+  },
+  {
+    nombre: "Kuntur, Alas del Ande",
+    tipo: ["juego", "animales", "estudiantes"],
+    texto: "Planea en las térmicas, limpia el páramo y lleva comida a tu nido.",
+    autores: "Estudiantes de Aplicaciones Web, EPN",
+    hechoCon: "HTML y JavaScript",
+    imagen: "img/kuntur.jpg",
+    enlace: "juegos/kuntur/"
+  },
+  {
+    nombre: "Guardianes del Cóndor: la aventura",
+    tipo: ["juego", "animales", "estudiantes"],
+    texto: "Haz crecer a tu cóndor volando del Chimborazo a El Ángel.",
+    autores: "Estudiantes de Aplicaciones Web, EPN",
+    hechoCon: "HTML y JavaScript",
+    imagen: "img/guardianes-del-condor.jpg",
+    enlace: "juegos/guardianes-del-condor/"
+  },
+  {
+    nombre: "Guardianes del Cóndor: low poly",
+    tipo: ["juego", "animales", "estudiantes"],
+    texto: "Elige tu cóndor y vuela sobre un Cotopaxi en 3D.",
+    autores: "Estudiantes de Aplicaciones Web, EPN",
+    hechoCon: "HTML y JavaScript",
+    imagen: "img/guardianes-low-poly.jpg",
+    enlace: "juegos/guardianes-low-poly/"
+  },
+  {
+    nombre: "El oso de anteojos y el bosque",
+    tipo: ["juego", "animales", "estudiantes"],
+    texto: "Recoge frutos y siembra árboles como el único oso de Sudamérica.",
+    autores: "Estudiantes de Programación I, EPN",
+    hechoCon: "Scratch",
+    imagen: "img/museo-oso.jpg",
+    enlace: "juegos/museo-oso/"
+  },
+  {
+    nombre: "El ascenso de la rana picturata",
+    tipo: ["juego", "animales", "estudiantes"],
+    texto: "Salta de hoja en hoja por el bosque, de día y de noche.",
+    autores: "Estudiantes de Programación I, EPN",
+    hechoCon: "Scratch",
+    imagen: "img/museo-rana.jpg",
+    enlace: "juegos/museo-rana/"
+  },
+  {
+    nombre: "Preñadilla Rush",
+    tipo: ["juego", "animales", "estudiantes"],
+    texto: "Nada entre la basura y ayuda a limpiar el río.",
+    autores: "Estudiantes de Programación I, EPN",
+    hechoCon: "Scratch",
+    imagen: "img/museo-prenadilla.jpg",
+    enlace: "juegos/museo-prenadilla/"
+  },
+  {
+    nombre: "El guardián de la selva",
+    tipo: ["juego", "animales", "estudiantes"],
+    texto: "Guía al murciélago de flor en flor y poliniza el bosque.",
+    autores: "Estudiantes de Programación I, EPN",
+    hechoCon: "Scratch",
+    imagen: "img/museo-murcielago.jpg",
+    enlace: "juegos/museo-murcielago/"
+  },
+  {
+    nombre: "Colibrí: flores y energía",
+    tipo: ["juego", "animales", "estudiantes"],
+    texto: "Busca el néctar antes de que se acabe tu energía.",
+    autores: "Estudiantes de Programación I, EPN",
+    hechoCon: "Scratch",
+    imagen: "img/museo-colibri.jpg",
+    enlace: "juegos/museo-colibri/"
+  },
+  {
+    nombre: "Camino al río",
+    tipo: ["juego", "animales", "estudiantes"],
+    texto: "Lleva a la tortuga charapa al agua antes de que llegue el gavilán.",
+    autores: "Estudiantes de Programación I, EPN",
+    hechoCon: "Scratch",
+    imagen: "img/museo-tortuga.jpg",
+    enlace: "juegos/museo-tortuga/"
+  },
+  {
+    nombre: "Lagartija pinocho en peligro",
+    tipo: ["juego", "animales", "estudiantes"],
+    texto: "Camúflate a tiempo para que no te descubran.",
+    autores: "Estudiantes de Programación I, EPN",
+    hechoCon: "Scratch",
+    imagen: "img/museo-lagartija.jpg",
+    enlace: "juegos/museo-lagartija/"
+  },
+  {
+    nombre: "El cazador nocturno",
+    tipo: ["juego", "animales", "estudiantes"],
+    texto: "Caza de noche con el búho de anteojos.",
+    autores: "Estudiantes de Programación I, EPN",
+    hechoCon: "Scratch",
+    imagen: "img/museo-buho.jpg",
+    enlace: "juegos/museo-buho/"
+  },
+  {
+    nombre: "En busca de hormigas",
+    tipo: ["juego", "animales", "estudiantes"],
+    texto: "Ayuda al oso hormiguero a encontrar su comida.",
+    autores: "Estudiantes de Programación I, EPN",
+    hechoCon: "Scratch",
+    imagen: "img/museo-hormiguero.jpg",
+    enlace: "juegos/museo-hormiguero/"
+  },
+  {
+    nombre: "El jardinero de la selva",
+    tipo: ["juego", "animales", "estudiantes"],
+    texto: "Come frutos, siembra semillas y haz crecer el bosque.",
+    autores: "Estudiantes de Programación I, EPN",
+    hechoCon: "Scratch",
+    imagen: "img/museo-tapir.jpg",
+    enlace: "juegos/museo-tapir/"
   },
   {
     nombre: "Survive EPN",

@@ -1,0 +1,182 @@
+/* Interacciones amplias sin superponer los controles sobre el paisaje. */
+button, .botones button, .navegacion button, .barra-escena button, .pie-vuelo button, .pie-aventura button {
+  min-height: 48px;
+  min-width: 48px;
+  font-size: 1rem;
+  transition: background .15s, box-shadow .15s, transform .12s;
+}
+button:active:not(:disabled), .modos label:active { transform: translateY(2px); box-shadow: inset 0 3px 0 #102b2940; }
+button:disabled { opacity: .65; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #216657; outline-offset: 4px; }
+.botones { gap: .8rem; }
+.cerrar-dialogo { width: 48px; height: 48px; }
+dialog h2 { margin-right: 3.6rem; }
+.modos span { min-height: 48px; display: grid; place-items: center; font-size: 1rem; }
+.tablero { --pin: 48px; }
+.nodo { min-width: 48px; min-height: 48px; }
+.nodo:active:not(:disabled) { transform: translate(-50%, calc(var(--pin) / -2)) scale(.96); }
+.nodo-pin { min-width: 48px; min-height: 48px; }
+.nodo-etiqueta { font-size: max(.875rem, 1vw); }
+.boton-jugar { min-height: 60px; min-width: 112px; }
+.ficha p { font-size: 1rem; }
+.ficha .fuente, .fuente { font-size: .875rem; }
+.ficha .fuente a { display: inline-block; padding-block: .5rem; }
+.mision-detalle p { font-size: 1rem; }
+.ajuste { min-height: 48px; align-items: center; }
+.ajuste input[type="checkbox"] { width: 24px; height: 24px; accent-color: #315545; }
+input[type="range"] { min-height: 48px; }
+
+.controles.controles-visuales { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+.controles-visuales > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: .5rem;
+  padding: .7rem;
+  color: #173a35;
+  background: #e1e8d0;
+  border: 1px solid #9eaf8b;
+}
+.controles-visuales kbd {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  min-width: 48px;
+  padding: .25rem .4rem;
+  font-size: 1.15rem;
+  line-height: 1.1;
+  background: #fff8e3;
+  border: 1px solid #b49b69;
+  border-bottom: 4px solid #b49b69;
+}
+.controles-visuales .icono { width: 26px; height: 26px; }
+.controles-visuales b { grid-column: 1 / -1; margin: 0; font-size: 1rem; }
+.controles-mando { display: flex; flex-wrap: wrap; gap: .3rem 1rem; color: #354e35; font-size: .875rem; }
+.mision-hud { display: flex; justify-content: space-between; gap: 1rem; color: #ffe5a1; font-size: .94rem; font-weight: 750; padding-inline: .35rem; }
+.rotulo-llegada { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); width: max-content; max-width: 94%; padding: .55rem 1rem; border-radius: .7rem; background: #173d35df; color: #fff1cf; font-weight: 750; text-align: center; pointer-events: none; }
+.objetivo-vuelo { font-size: 1rem; padding: .4rem .6rem; }
+.hud-datos { font-size: .875rem; }
+.advertencia-alimento { padding: .6rem; border-left: 4px solid #ab6c29; background: #f0dfb8; }
+.decision-alimento .botones { display: grid; grid-template-columns: 1fr 1fr; }
+.decision-alimento .botones button { min-height: 64px; }
+.recompensa-automatica { text-align: center; }
+.recompensa-automatica .estrellas { font-size: 2.6rem; }
+.recompensa-automatica .lista-logros { text-align: left; }
+.recompensa-automatica .logro span { font-size: .875rem; }
+#vuelo:is([data-estado="cierre"], [data-estado="resumen"]) > :is(.barra-escena, .pie-vuelo, .hud) { display: none; }
+
+.capa.con-narrador {
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  padding: 1rem;
+  overflow: auto;
+  background: linear-gradient(135deg, #122f32eb, #264f46e0);
+}
+.narrador {
+  width: min(920px, 100%);
+  display: grid;
+  grid-template-columns: minmax(165px, .9fr) minmax(0, 1.65fr);
+  gap: .85rem 1.3rem;
+  align-items: center;
+}
+.personaje-narrador { width: 100%; align-self: end; }
+.condor-comentarista { display: block; width: 100%; max-height: 340px; overflow: visible; }
+.condor-realista { position: relative; aspect-ratio: 3 / 4; max-height: none; filter: drop-shadow(0 6px 9px #0c211c73); }
+.condor-fotograma, .condor-boca { position: absolute; inset: 0; background-image: url("../img/narrador-realista.png"); background-size: 200% 100%; background-repeat: no-repeat; }
+.condor-fotograma { background-position: 0 0; }
+.condor-boca { background-position: 100% 0; clip-path: polygon(73% 7%, 88% 7%, 88% 18%, 73% 18%); opacity: 0; }
+.pico-inferior { transform-origin: 196px 109px; }
+.ojo-narrador { transform-origin: 169px 86px; }
+.nube-narrador {
+  position: relative;
+  padding: clamp(1rem, 2vw, 1.7rem);
+  border: 3px solid #e8c780;
+  border-radius: 1.5rem 1.5rem 1.5rem .3rem;
+  background: #fff4d8;
+  color: #193d37;
+  box-shadow: 0 6px 0 #112c294f;
+}
+.nube-narrador::before { content: ""; position: absolute; left: -21px; top: 51%; border: 11px solid transparent; border-right-color: #e8c780; }
+.nube-narrador h2 { margin: .3rem 0 .7rem; font: 750 clamp(1.35rem, 2.3vw, 1.85rem)/1.1 var(--titulos); }
+.nube-narrador p { margin: .5rem 0; }
+.subtitulos-narrador { min-height: 4.8em; font-size: clamp(1.05rem, 1.75vw, 1.28rem); line-height: 1.55; }
+.palabra-activa { color: #123a32; background: #efcd70; border-radius: 3px; box-shadow: 0 2px 0 #b07b2b; }
+.estado-voz { font-size: .875rem; color: #496248; }
+.narrador-controles { grid-column: 1 / -1; justify-content: center; }
+.narrador-controles button { background: #f5e5bf; color: #193d37; }
+.narrador-controles button:last-child { margin-left: auto; background: #21473e; color: #fff1c9; }
+.narrador-controles button:last-child:focus-visible { outline-color: #ffd17e; }
+
+.tactil-jugador { padding: .5rem; }
+.tactil-botones { display: grid; grid-template-columns: 76px repeat(4, minmax(48px, 1fr)); gap: .5rem; align-items: center; }
+.tactil .palanca { width: 76px; height: 76px; }
+.tactil button { height: 60px; max-width: none; font-size: 1.35rem; line-height: 1; }
+.tactil button small { display: block; margin-top: .3rem; font-size: .875rem; }
+.palanca span { inset: 23px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-movimiento="reducido"]) .personaje-narrador { animation: entrada-narrador .7s ease-out both; }
+  html:not([data-movimiento="reducido"]) .cuerpo-narrador { transform-origin: 160px 270px; animation: respirar-narrador 3s ease-in-out infinite; }
+  html:not([data-movimiento="reducido"]) .hablando .pico-inferior { animation: hablar-narrador .22s ease-in-out infinite alternate; }
+  html:not([data-movimiento="reducido"]) .ojo-narrador { animation: parpadear-narrador 4.7s infinite; }
+  html:not([data-movimiento="reducido"]) .ala-narrador { transform-origin: 105px 160px; animation: saludar-narrador 2.8s ease-in-out infinite; }
+  html:not([data-movimiento="reducido"]) .condor-realista { animation: respiracion-realista 4s ease-in-out infinite; }
+  html:not([data-movimiento="reducido"]) .hablando .condor-boca { animation: pico-realista .32s steps(1, end) infinite; }
+  html:not([data-movimiento="reducido"]) .recompensa-automatica .estrellas { animation: celebrar-estrellas .6s ease-out both; }
+}
+@keyframes entrada-narrador { from { opacity: 0; transform: translate(-80px, 30px) rotate(-6deg); } to { opacity: 1; transform: none; } }
+@keyframes respirar-narrador { 50% { transform: translateY(-4px) rotate(1deg); } }
+@keyframes hablar-narrador { to { transform: rotate(17deg) translateY(1px); } }
+@keyframes parpadear-narrador { 0%, 43%, 47%, 100% { transform: scaleY(1); } 45% { transform: scaleY(.12); } }
+@keyframes saludar-narrador { 50% { transform: rotate(5deg); } }
+@keyframes celebrar-estrellas { from { opacity: 0; transform: scale(.65); } to { opacity: 1; transform: scale(1); } }
+@keyframes respiracion-realista { 50% { transform: translateY(-2px); } }
+@keyframes pico-realista { 0%, 100% { opacity: 0; } 45% { opacity: 1; } }
+
+@media (any-pointer: coarse) {
+  .navegacion button, .botones button, .pie-aventura button, .barra-escena button { min-height: 54px; }
+}
+@media (max-width: 700px) {
+  .navegacion button { font-size: .875rem; }
+  #vuelo .hud-datos { font-size: .875rem; gap: .1rem .6rem; }
+  .controles.controles-visuales { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .capa.con-narrador { position: relative; }
+  .escenario:has(.capa:not([hidden])) > canvas { display: none; }
+  .escenario:has(.capa:not([hidden])) .tarjeta { max-height: none; }
+  .narrador { grid-template-columns: 110px minmax(0, 1fr); gap: .8rem; }
+  .personaje-narrador { align-self: center; }
+  .nube-narrador { padding: .8rem; }
+  .nube-narrador .etiqueta { font-size: .75rem; }
+  .nube-narrador h2 { font-size: 1.25rem; }
+  .subtitulos-narrador { font-size: 1.05rem; min-height: 0; }
+  .narrador-controles { gap: .5rem; }
+  .narrador-controles button { flex: 1 0 auto; }
+  .narrador-controles button:last-child { margin: 0; }
+  .tactil-botones { grid-template-columns: 76px repeat(4, minmax(0, 1fr)); gap: .35rem; }
+  .tactil .palanca { grid-row: auto; height: 76px; }
+  .mision-hud { font-size: .875rem; }
+  .decision-alimento .botones { grid-template-columns: 1fr; }
+}
+@media (max-width: 390px) {
+  .narrador { grid-template-columns: 1fr; }
+  .personaje-narrador { width: 140px; justify-self: center; }
+  .nube-narrador::before { display: none; }
+  .tactil-botones { grid-template-columns: 68px repeat(4, minmax(0, 1fr)); }
+  .tactil .palanca { width: 68px; height: 68px; }
+  .tactil button small { font-size: .75rem; }
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  #vuelo .mision-hud { grid-column: 1 / -1; }
+  #vuelo .capa { position: relative; }
+  #vuelo .escenario:has(.capa:not([hidden])) > canvas { display: none; }
+  #vuelo .escenario:has(.capa:not([hidden])) .tarjeta { max-height: none; }
+  #vuelo .narrador { grid-template-columns: 130px minmax(0, 1fr); }
+  #vuelo .condor-comentarista { max-height: 210px; }
+  #vuelo .subtitulos-narrador { font-size: 1.05rem; min-height: 0; }
+  #vuelo .barra-escena button { min-height: 44px; font-size: .875rem; }
+  #vuelo .escenario:has(.capa:not([hidden])) { width: 100%; }
+  #vuelo .tactil-botones { grid-template-columns: repeat(2, minmax(48px, 1fr)); }
+  #vuelo .tactil .palanca { grid-column: 1 / -1; justify-self: center; width: 68px; height: 68px; grid-row: auto; }
+  #vuelo .tactil button { height: 52px; font-size: 1rem; }
+}

@@ -1,0 +1,28 @@
+/* Diálogos modales: enciclopedia, puntajes, logros y ajustes. */
+dialog { padding: 1.3rem 1.7rem; width: min(94%, 46rem); max-height: 90vh; }
+dialog::backdrop { background: rgba(0, 0, 0, .68); }
+dialog form { margin-top: 1rem; }
+.enciclo { list-style: none; padding: 0; margin: 0; max-height: 55vh; overflow: auto; }
+.enciclo li { padding: .6rem 0; border-bottom: .1rem solid var(--pizarra); }
+.enciclo strong { color: var(--oro); }
+.enciclo small { display: block; color: var(--hielo); font-size: .8rem; }
+.enciclo .bloqueado { opacity: .55; }
+.logros { list-style: none; margin: 0; padding: 0; }
+.logro { display: grid; grid-template-columns: 1fr auto; gap: .2rem .8rem; padding: .7rem 0; border-bottom: .1rem solid var(--pizarra); opacity: .6; }
+.logro strong, .logro span { grid-column: 1; }
+.logro small { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: var(--hielo); }
+.logro.logrado { opacity: 1; }
+.ajuste { display: flex; align-items: center; gap: .8rem; margin: 1rem 0; font-weight: 700; }
+.ajuste input { width: 1.3rem; height: 1.3rem; min-height: 0; accent-color: var(--oro); }
+.ajuste-seccion { margin: 1.2rem 0; padding-top: 1rem; border-top: .1rem solid var(--pizarra); }
+.ajuste-subtitulo { font-size: 1.15rem; color: var(--oro); margin: 0 0 .8rem; }
+.ajuste-rango { display: grid; gap: .3rem; margin: .8rem 0; font-weight: 700; }
+.ajuste-rango span { display: flex; justify-content: space-between; align-items: center; }
+.ajuste-rango strong { color: var(--oro); }
+.ajuste-rango input[type="range"] {
+  width: 100%; height: 1.8rem; min-height: 0; padding: 0;
+  accent-color: var(--oro); cursor: pointer; background: transparent;
+}
+.ajuste-botones { display: flex; gap: .8rem; flex-wrap: wrap; }
+.estado-arduino { margin: .8rem 0 0; font-weight: 700; color: var(--hielo); }
+.estado-arduino[data-conectado="true"] { color: var(--verde); }
