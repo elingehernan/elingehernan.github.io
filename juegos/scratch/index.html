@@ -37,6 +37,7 @@ window.__teclas=J?J[1]:[];window.__tactil={chicos:['r']};
  s.storage.addWebStore([A.ImageVector,A.ImageBitmap,A.Sound,A.Font].filter(Boolean),a=>`https://assets.scratch.mit.edu/internalapi/asset/${a.assetId}.${a.dataFormat}/get/`);
  s.storage.onprogress=(t,l)=>avance(.15+.83*(t?l/t:0));
  const b=document.createElement('img');b.alt='Empezar de nuevo';b.className='control-button';b.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16.63 17.5"><path d="M.75 2a6.44 6.44 0 017.69 0 6.44 6.44 0 007.69 0v10.4a6.44 6.44 0 01-7.69 0 6.44 6.44 0 00-7.69 0M.75 16.75v-16" fill="#4cbf56" stroke="#45993d" stroke-linecap="round" stroke-linejoin="round"/></svg>');b.onclick=()=>s.greenFlag();s.addControlButton({element:b,where:'top-left'});
+ const v=document.createElement('a');v.href='https://scratch.mit.edu/projects/'+id;v.target='_blank';v.rel='noopener';v.textContent='Ver en Scratch';v.style.cssText='background:#ffffff26;color:#fff3e0;font-size:13px;padding:8px 14px;margin:.4rem 0;white-space:nowrap';s.addControlButton({element:v,where:'top-right'});
  const ok=r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r};
  const m=await fetch('https://trampoline.turbowarp.org/api/projects/'+id).then(ok).then(r=>r.json());avance(.08);
  const p=await fetch('https://projects.scratch.mit.edu/'+id+'?token='+m.project_token).then(ok).then(r=>r.arrayBuffer());avance(.15);
