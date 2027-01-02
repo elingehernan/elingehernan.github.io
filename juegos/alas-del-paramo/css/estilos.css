@@ -3,9 +3,10 @@
    foco visible para navegar con palanca)
    ========================================================= */
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; background: #05090e; overflow: hidden; }
+html, body { margin: 0; width: 100%; height: 100%; background: #05090e; overflow: hidden; overscroll-behavior: none; }
+body { position: fixed; inset: 0; touch-action: manipulation; }
 body { font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif; color: #fff; user-select: none; cursor: default; }
-#stage { position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; transform-origin: 50% 50%; overflow: hidden; background: #0d1a26; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; transform-origin: 50% 50%; overflow: hidden; overflow: clip; background: #0d1a26; }
 #lienzo { position: absolute; inset: 0; width: 1600px; height: 900px; display: block; }
 #ui { position: absolute; inset: 0; }
 #toasts { position: absolute; inset: 0; pointer-events: none; }
@@ -464,3 +465,6 @@ body { font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif; color: #fff
 .screen.title .btn.tt-main.focus { animation: ttPop .6s 1.9s cubic-bezier(.2,1.5,.4,1) both, ttBreath 2.2s 2.6s ease-in-out infinite; }
 .screen.title.tt-skip .btn.tt-main.focus { animation: ttBreath 2.2s ease-in-out infinite; }
 @keyframes ttBreath { 0%,100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+
+/* En los menús se toca directamente; los botones del celular solo salen al volar. */
+body:has(#ui .screen) .tctl { visibility: hidden; }

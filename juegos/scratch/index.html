@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Juego | El Inge Hernán</title><meta name="theme-color" content="#0f0a06">
+<style>
+html,body{height:100%;margin:0;background:#0f0a06;color:#fff3e0;font:17px/1.45 system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+#app{position:absolute;inset:0;width:100%;height:100%}
+#carga{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:#0f0a06}
+#carga[hidden]{display:none}h1{margin:0;font-size:26px;line-height:1.2}p{margin:0;max-width:34ch}
+.barra{width:min(260px,70vw);height:12px;border-radius:99px;background:#3a2a1c;overflow:hidden}.barra i{display:block;height:100%;width:4%;background:#ff7a0f;transition:width .2s}
+a,button{color:#1a0d02;background:#ffd23f;border:0;border-radius:99px;padding:13px 22px;font:700 17px system-ui;text-decoration:none}
+.control-button{width:2rem;height:2rem;padding:.375rem;margin:.4rem 0;border-radius:6px;cursor:pointer;box-sizing:border-box;background:#ffffff26}
+</style></head><body>
+<div id="app"></div>
+<div id="carga"><h1 id="titulo">Cargando…</h1><div class="barra"><i id="avance"></i></div><p id="nota">La primera vez puede tardar un poco.</p></div>
+<script src="scaffolding-min.js"></script>
+<script>
+// Juegos de Scratch de la página, con las teclas que usa cada uno.
+const JUEGOS={
+ '1454293339':['¿Cómo salta un personaje?',['space']],
+ '1362683443':['Survive EPN',['w','a','s','d']],
+ '1362942454':['Little Explorers',['space']],
+ '1363633118':['Time Traveler',['up arrow','left arrow','right arrow','down arrow','w','a','s','d']],
+ '1363556517':['Misión Espacial',['up arrow','left arrow','right arrow','down arrow','w','a','s','d','r']],
+ '1363590410':['Apple Hunters',['up arrow','left arrow','right arrow','down arrow','w','a','s','d']],
+ '1363724409':['Recordari',[]]};
+const id=new URLSearchParams(location.search).get('id'),J=JUEGOS[id],$=x=>document.getElementById(x);
+const avance=v=>$('avance').style.width=Math.round(v*100)+'%';
+const falla=e=>{console.error(e);$('carga').hidden=false;$('titulo').textContent='No pudimos abrir el juego';$('nota').textContent='Revisa tu internet e inténtalo otra vez.';$('avance').parentNode.hidden=true;$('avance').parentNode.style.display='none';
+ if(!document.querySelector('#carga button')){const b=document.createElement('button');b.textContent='Intentar otra vez';b.onclick=()=>location.reload();$('carga').append(b);if(J){const a=document.createElement('a');a.href='https://scratch.mit.edu/projects/'+id;a.textContent='Abrir en Scratch';$('carga').append(a)}}};
+window.__teclas=J?J[1]:[];window.__tactil={chicos:['r']};
+(async()=>{try{
+ if(!J){location.replace('../../');return}
+ document.title=J[0]+' | El Inge Hernán';$('titulo').textContent='Cargando '+J[0]+'…';
+ const s=window.scaffolding=new Scaffolding.Scaffolding();s.width=480;s.height=360;s.resizeMode='preserve-ratio';s.editableLists=false;s.setup();s.appendTo($('app'));
+ const vm=window.vm=s.vm,A=s.storage.AssetType;s.setAccentColor('#ff7a0f');s.setUsername('jugador');
+ s.storage.addWebStore([A.ImageVector,A.ImageBitmap,A.Sound,A.Font].filter(Boolean),a=>`https://assets.scratch.mit.edu/internalapi/asset/${a.assetId}.${a.dataFormat}/get/`);
+ s.storage.onprogress=(t,l)=>avance(.15+.83*(t?l/t:0));
+ const b=document.createElement('img');b.alt='Empezar de nuevo';b.className='control-button';b.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16.63 17.5"><path d="M.75 2a6.44 6.44 0 017.69 0 6.44 6.44 0 007.69 0v10.4a6.44 6.44 0 01-7.69 0 6.44 6.44 0 00-7.69 0M.75 16.75v-16" fill="#4cbf56" stroke="#45993d" stroke-linecap="round" stroke-linejoin="round"/></svg>');b.onclick=()=>s.greenFlag();s.addControlButton({element:b,where:'top-left'});
+ const ok=r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r};
+ const m=await fetch('https://trampoline.turbowarp.org/api/projects/'+id).then(ok).then(r=>r.json());avance(.08);
+ const p=await fetch('https://projects.scratch.mit.edu/'+id+'?token='+m.project_token).then(ok).then(r=>r.arrayBuffer());avance(.15);
+ await s.loadProject(p);avance(1);$('carga').hidden=true;s.start();
+}catch(e){falla(e)}})();
+</script>
+<script src="../tactil.js"></script>
+</body></html>

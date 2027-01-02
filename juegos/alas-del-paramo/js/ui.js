@@ -23,10 +23,12 @@ const UI = (() => {
 
   /* ---------- escala del escenario 16:9 ---------- */
   function fit() {
-    const s = Math.min(window.innerWidth / W, window.innerHeight / H);
+    const abajo = window.__altoBotones || 0, alto = window.innerHeight - abajo;
+    const s = Math.min(document.documentElement.clientWidth / W, alto / H);
+    stage.style.top = alto / 2 + 'px';
     stage.style.transform = `translate(-50%,-50%) scale(${s})`;
   }
-  window.addEventListener('resize', fit); fit();
+  window.addEventListener('resize', fit); window.addEventListener('acomodar', fit); fit();
 
   /* ---------- imágenes ilustrativas (dibujadas con el mismo motor) ---------- */
   const imgCache = {};

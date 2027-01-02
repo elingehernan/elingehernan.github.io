@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Alas del Páramo — Cóndor Andino</title>
 <link rel="stylesheet" href="css/estilos.css">
 </head>
@@ -24,5 +24,18 @@
   <script src="js/scenery.js"></script>
   <script src="js/game.js"></script>
   <script src="js/ui.js"></script>
+  <script>
+  // Controles para celular: se convierten en las mismas teclas del juego
+  (() => {
+    const C = { 'up arrow': 'ArrowUp', 'left arrow': 'ArrowLeft', 'right arrow': 'ArrowRight', 'down arrow': 'ArrowDown', aletear: 'Space', esquivar: 'ShiftLeft', pausa: 'KeyP' };
+    window.__teclas = Object.keys(C);
+    window.__tactil = {
+      sobre: true, chicos: ['pausa'], nombres: { aletear: 'A · Aletear', esquivar: 'B · Esquivar', pausa: 'Pausa' },
+      enviar: (k, v) => dispatchEvent(new KeyboardEvent(v ? 'keydown' : 'keyup', { code: C[k], bubbles: true })),
+      acomodar: (I, D) => { window.__altoBotones = innerHeight > innerWidth ? I.getBoundingClientRect().height + 28 : 0; dispatchEvent(new Event('acomodar')); }
+    };
+  })();
+  </script>
+  <script src="../tactil.js"></script>
 </body>
 </html>

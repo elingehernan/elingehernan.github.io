@@ -354,18 +354,13 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
   </script>
   <script>
     try {
-      window.__teclas=["left arrow","right arrow","down arrow","up arrow","space"];(()=>{const T=window.__teclas||[];if(!matchMedia('(pointer:coarse)').matches)return;
-const N={'left arrow':['ArrowLeft','◀'],'right arrow':['ArrowRight','▶'],'up arrow':['ArrowUp','▲'],'down arrow':['ArrowDown','▼'],space:[' ','●']};
-const c=document.createElement('div');c.style.cssText='position:fixed;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:end;padding:0 14px;pointer-events:none;z-index:9999;user-select:none;-webkit-user-select:none;touch-action:none';
-const g=()=>{const d=document.createElement('div');d.style.cssText='display:flex;gap:10px;align-items:end';c.append(d);return d};const I=g(),D=g();
-const b=(k,p)=>{const e=document.createElement('button');e.textContent=N[k][1];e.setAttribute('aria-label',{space:'Espacio'}[k]||k);e.style.cssText='pointer-events:auto;touch-action:none;width:64px;height:64px;border-radius:50%;border:2px solid #fff;background:#ff7a0fd9;color:#111;font:700 26px system-ui;padding:0';
-const s=v=>ev=>{ev.preventDefault();e.style.opacity=v?.6:1;vm.postIOData('keyboard',{key:N[k][0],isDown:v})};e.addEventListener('pointerdown',s(true));for(const x of['pointerup','pointercancel','pointerleave'])e.addEventListener(x,s(false));e.addEventListener('contextmenu',x=>x.preventDefault());p.append(e)};
-for(const k of['left arrow','right arrow'])if(T.includes(k))b(k,I);for(const k of['down arrow','up arrow','space'])if(T.includes(k))b(k,D);document.body.append(c)})();
+      window.__teclas=["left arrow","right arrow","down arrow","up arrow","space"];
 
     } catch (e) {
       handleError(e);
     }
   </script>
+  <script src="../tactil.js"></script>
   
       <script>
       const getBase85DecodeValue = (code) => {

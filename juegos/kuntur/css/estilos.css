@@ -402,3 +402,17 @@ h3 { font-size: 1.05rem; }
 .panel-enc .acciones { flex: none; margin-top: 12px; }
 .enc-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 6px; scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / .3) transparent; }
 .enc-scroll .filtros { position: sticky; top: 0; z-index: 2; margin: 0 0 12px; padding: 8px 0; background: #1d2c3a; }
+
+/* Celular en vertical: marcador arriba, juego al centro, botones grandes y avisos debajo */
+@media (orientation: portrait) and (max-width: 720px) {
+  .escenario { place-items: start center; align-content: center; padding-bottom: 130px; box-sizing: border-box; }
+  .marco { overflow: visible; box-shadow: none; }
+  .hud { inset: auto 0 100% 0; padding: 8px; gap: 6px; font-size: 12px; }
+  .hud:not(.dos) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+  .boton-pausa { top: auto; bottom: -46px; right: 8px; min-width: 40px; min-height: 36px; }
+  .tactil { inset: 100% 0 auto 0; padding: 14px 10px; align-items: center; }
+  .tactil-grupo { gap: 8px; align-items: center; }
+  .tactil button { width: 54px; font-size: 22px; background: rgb(14 22 30 / .85); }
+  .tactil .t-aletear { width: 68px; background: rgb(232 176 74 / .55); }
+  .avisos, .con-tactil .avisos, .hud.dos ~ .avisos { top: calc(100% + 100px); right: 10px; left: 10px; width: auto; max-height: 150px; overflow: hidden; font-size: 13px; }
+}

@@ -26,14 +26,14 @@ const PROYECTOS = [
     texto: "Haz saltar al osito y mira cómo está programado por dentro.",
     hechoCon: "Scratch",
     imagen: "img/osito.jpg",
-    enlace: "https://scratch.mit.edu/projects/1454293339"
+    enlace: "juegos/scratch/?id=1454293339"
   },
   {
     nombre: "Alas del Páramo",
     tipo: ["juego", "animales", "estudiantes"],
     texto: "Vuela como un cóndor andino, solo o con un amigo.",
     autores: "Estudiantes de Aplicaciones Web, EPN",
-    hechoCon: "HTML y JavaScript. Mejor en computadora",
+    hechoCon: "HTML y JavaScript",
     imagen: "img/alas-del-paramo.jpg",
     enlace: "juegos/alas-del-paramo/",
     video: "https://youtu.be/rUer3_FM80M"
@@ -183,9 +183,9 @@ const PROYECTOS = [
     tipo: ["juego", "estudiantes"],
     texto: "Ayuda al búho de la Poli a recoger poliburguers y aprobar el semestre.",
     autores: "Estudiantes de Programación I, EPN",
-    hechoCon: "Scratch. Mejor en computadora",
+    hechoCon: "Scratch",
     imagen: "img/survive-epn.jpg",
-    enlace: "https://scratch.mit.edu/projects/1362683443",
+    enlace: "juegos/scratch/?id=1362683443",
     video: "https://www.youtube.com/watch?v=NPi_jUD2stg"
   },
   {
@@ -195,7 +195,7 @@ const PROYECTOS = [
     autores: "Estudiantes de Programación I, EPN",
     hechoCon: "Scratch",
     imagen: "img/little-explorers.jpg",
-    enlace: "https://scratch.mit.edu/projects/1362942454",
+    enlace: "juegos/scratch/?id=1362942454",
     video: "https://www.youtube.com/watch?v=_kqqVcuV9bw"
   },
   {
@@ -213,9 +213,9 @@ const PROYECTOS = [
     tipo: ["juego", "estudiantes"],
     texto: "Viaja entre el pasado y el futuro con el guardián de la eternidad.",
     autores: "Estudiantes de Programación I, EPN",
-    hechoCon: "Scratch. Mejor en computadora",
+    hechoCon: "Scratch",
     imagen: "img/time-traveler.jpg",
-    enlace: "https://scratch.mit.edu/projects/1363633118",
+    enlace: "juegos/scratch/?id=1363633118",
     video: "https://www.youtube.com/watch?v=K-8s5oM6lxQ"
   },
   {
@@ -223,9 +223,9 @@ const PROYECTOS = [
     tipo: ["juego", "estudiantes"],
     texto: "Explora los planetas y ayuda al robot a volver a casa.",
     autores: "Estudiantes de Programación I, EPN",
-    hechoCon: "Scratch. Mejor en computadora",
+    hechoCon: "Scratch",
     imagen: "img/mision-espacial.jpg",
-    enlace: "https://scratch.mit.edu/projects/1363556517",
+    enlace: "juegos/scratch/?id=1363556517",
     video: "https://www.youtube.com/watch?v=ll5MJngeZ9g"
   },
   {
@@ -233,9 +233,9 @@ const PROYECTOS = [
     tipo: ["juego", "estudiantes"],
     texto: "Atrapa las manzanas rojas y evita las marrones. Pura agilidad mental.",
     autores: "Estudiantes de Programación I, EPN",
-    hechoCon: "Scratch. Mejor en computadora",
+    hechoCon: "Scratch",
     imagen: "img/apple-hunters.jpg",
-    enlace: "https://scratch.mit.edu/projects/1363590410",
+    enlace: "juegos/scratch/?id=1363590410",
     video: "https://www.youtube.com/watch?v=9njfc9vUqkw"
   },
   {
@@ -245,7 +245,7 @@ const PROYECTOS = [
     autores: "Estudiantes de Programación I, EPN",
     hechoCon: "Scratch",
     imagen: "img/recordari.jpg",
-    enlace: "https://scratch.mit.edu/projects/1363724409",
+    enlace: "juegos/scratch/?id=1363724409",
     video: "https://www.youtube.com/watch?v=Wl4IMfVz2c0"
   },
   {
